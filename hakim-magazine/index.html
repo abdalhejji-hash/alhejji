@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مجلة التوجيه الطلابي – حكيم بن حزام</title>
+<style>
+/* VOICE: مجلة مدرسية دافئة لطلاب الابتدائي وأولياء أمورهم
+   IDEA: مجلة مطبوعة بأقسام مرقمة وملصقات ملونة
+   PICTURE: غلاف بنفسجي عميق بدوائر لونية، وأماكن صور منقطة جاهزة للإضافة
+   COLOUR and TYPE: بنفسجي/فيروزي/مرجاني/أصفر، IBM Plex Sans Arabic SemiBold
+   LAYOUT: غلاف، شريط تنقل ثابت، أقسام مرقمة، */
+@font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/IBMPlexSansArabic-SemiBold.ttf) format('truetype');font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#F5F3FF;--surface:#fff;--ink:#1E1B4B;--muted:#58557F;--line:#DCD6F5;
+  --teal:#0E9A91;--violet:#6642DB;--coral:#E9584B;--sun:#E0A21C;
+  --teal-soft:#D5F2EF;--violet-soft:#E6DFFF;--coral-soft:#FFE0DB;--sun-soft:#FFEFC6;
+  --cover:#2B2373;--cover-sub:#CFC8FF;--btn:#6642DB;--btn-ink:#fff;--good:#0B7F55;--bad:#C23B30;
+  --fd:'IBM Plex Sans Arabic',Tahoma,sans-serif;--fb:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;--bg:#131130;--surface:#1D1A45;--ink:#EFECFF;--muted:#ADA9D8;--line:#35306F;
+  --teal:#3FD0C5;--violet:#AB92FF;--coral:#FF8D82;--sun:#FFD16B;
+  --teal-soft:#173A3E;--violet-soft:#2C2668;--coral-soft:#4A2631;--sun-soft:#463A1B;
+  --cover:#0D0B26;--cover-sub:#B9B2F0;--btn:#AB92FF;--btn-ink:#16123A;--good:#59DDA5;--bad:#FF8D82}}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#131130;--surface:#1D1A45;--ink:#EFECFF;--muted:#ADA9D8;--line:#35306F;
+  --teal:#3FD0C5;--violet:#AB92FF;--coral:#FF8D82;--sun:#FFD16B;
+  --teal-soft:#173A3E;--violet-soft:#2C2668;--coral-soft:#4A2631;--sun-soft:#463A1B;
+  --cover:#0D0B26;--cover-sub:#B9B2F0;--btn:#AB92FF;--btn-ink:#16123A;--good:#59DDA5;--bad:#FF8D82}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--fb);overflow-x:clip;
+  padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+.wrap{max-width:960px;margin-inline:auto;display:flex;flex-direction:column;gap:30px}
+.t-teal{--tone:var(--teal);--soft:var(--teal-soft)}.t-violet{--tone:var(--violet);--soft:var(--violet-soft)}
+.t-coral{--tone:var(--coral);--soft:var(--coral-soft)}.t-sun{--tone:var(--sun);--soft:var(--sun-soft)}
+.cover{position:relative;overflow:hidden;background:var(--cover);color:#fff;border-radius:0 0 36px 36px;
+  padding:calc(56px + env(safe-area-inset-top)) 28px 44px;display:flex;flex-direction:column;gap:16px}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.b1{width:210px;height:210px;background:var(--teal);inset-inline-start:-70px;top:-60px;opacity:.85}
+.b2{width:130px;height:130px;background:var(--sun);inset-inline-end:-30px;top:110px}
+.b3{width:90px;height:90px;background:var(--coral);inset-inline-start:24%;bottom:-40px}
+.b4{width:56px;height:56px;border:8px solid var(--violet);inset-inline-end:26%;bottom:30px}
+.cover>*:not(.blob){position:relative}
+.school{font-weight:800;font-size:1.15rem;color:var(--cover-sub)}
+.cover h1{font:400 clamp(2.5rem,9vw,4.6rem)/1.15 var(--fd);text-wrap:balance}
+.term{align-self:flex-start;background:#fff;color:#2B2373;padding:6px 18px;border-radius:999px;font-weight:800}
+.sub{max-width:36em;color:var(--cover-sub)}
+.nav{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.nav div{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;padding:5px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.nav a:hover{background:var(--violet-soft)}
+.idx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.idx a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-weight:700}
+.idx a:hover{border-color:var(--violet)}
+.n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font:1.1rem var(--fd)}
+.sec{display:flex;flex-direction:column;gap:16px;scroll-margin-top:72px}
+.sh{display:flex;align-items:center;gap:14px}
+.sh .n{width:46px;height:46px;border-radius:14px;font-size:1.5rem}
+.sh h2{font:400 clamp(1.6rem,5.5vw,2.3rem)/1.3 var(--fd);text-wrap:balance}
+.sub-h{font:400 1.45rem/1.5 var(--fd)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.panel.tint{background:var(--soft);border-color:transparent}
+.letter{display:flex;flex-direction:column;gap:14px}.letter p{max-width:66ch}
+.lead{font-size:1.1rem;font-weight:500}.note{font-size:.92rem;color:var(--muted)}
+.sign{font-weight:800;display:flex;flex-direction:column}.sign span{font-weight:500;color:var(--muted);font-size:.95rem}
+.blank{display:inline-block;min-width:9em;border-bottom:2px dotted var(--muted);color:var(--muted);font-weight:500}
+.cards,.tips,.vals,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.card{background:var(--soft);border-radius:18px;padding:16px}
+.card h3{font:400 1.4rem/1.4 var(--fd)}.card p{font-size:.97rem;line-height:1.75}
+.tips li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.tips b{display:block;font-weight:800}
+.dots li{position:relative;padding-inline-start:22px;margin-block:4px}
+.dots li::before{content:"";position:absolute;inset-inline-start:0;top:.8em;width:9px;height:9px;border-radius:50%;background:var(--tone)}
+.val{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.val-h{display:flex;align-items:center;gap:12px}.val h3{font:400 1.55rem/1.3 var(--fd)}.val p{font-size:.97rem;line-height:1.75}
+.steps{counter-reset:s}.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:counter(s,arabic-indic);width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:1.1rem var(--fd)}
+.steps b{font-weight:800}
+/* أماكن الصور */
+.gal{border:2px dashed var(--tone);border-radius:16px;padding:12px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
+.gal>b{font-weight:800;font-size:.95rem}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
+.ph{aspect-ratio:3/4;border-radius:12px;border:1.5px dashed var(--line);background:var(--surface);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.85rem;padding:6px}
+.ph svg{width:30px;height:30px;display:block;margin:0 auto 4px;fill:var(--tone);opacity:.7}
+.ph.wide{aspect-ratio:16/9}
+.thumb{padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in;aspect-ratio:3/4}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tw{position:relative;display:flex;flex-direction:column;gap:6px}
+.vid{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#000}
+.del{font:inherit;font-size:.85rem;min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.del.sure{background:var(--bad);border-color:var(--bad);color:#fff}
+.add{aspect-ratio:3/4;border-radius:12px;border:2px dashed var(--tone);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:.9rem;color:var(--ink);cursor:pointer;padding:8px;min-height:120px}
+.add:hover{background:var(--soft)}.add svg{width:32px;height:32px;fill:var(--tone)}
+.add:focus-within{outline:3px solid var(--violet);outline-offset:2px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;margin:0 auto;max-width:520px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(15,10,30,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px}
+.lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+.lb button{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1.6rem;cursor:pointer}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:5px 18px;border-radius:999px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btn-ink);cursor:pointer}
+/* اختبار */
+.q{display:flex;flex-direction:column;gap:10px;padding-block:14px;border-top:1px solid var(--line)}.q:first-child{border-top:0;padding-top:0}
+.q h3{font-size:1.05rem;font-weight:800}
+.opt{font:inherit;text-align:start;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--good);background:var(--teal-soft)}.opt.wrong{border-color:var(--bad);background:var(--coral-soft)}
+.opts{display:grid;gap:8px}.why{font-size:.93rem;color:var(--muted);min-height:1.2em}
+.score{font:1.5rem var(--fd)}
+/* الشهادة */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.95rem}
+.form input,.form select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.cert{background:var(--surface);border:2px solid var(--violet);border-radius:20px;padding:6px}
+.cert-in{border:2px dashed var(--teal);border-radius:15px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.cert-k{font-weight:800;color:var(--muted)}
+.cert-t{font:clamp(1.9rem,6vw,2.7rem)/1.3 var(--fd);color:var(--violet)}
+.cert-name{font:clamp(1.6rem,5vw,2.2rem)/1.4 var(--fd);overflow-wrap:anywhere}
+.cert-sig{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-weight:800}
+.cert-sig span{display:block;font-weight:500;color:var(--muted);font-size:.9rem}
+.linkbox{font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr}
+footer{text-align:center;color:var(--muted);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:520px){.cover{padding-inline:20px}.panel{padding:18px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  <p class="school">مدرسة حكيم بن حزام الابتدائية · الأحساء</p>
+  <h1>مجلة التوجيه والإرشاد الطلابي</h1>
+  <span class="term">الفصل الدراسي الأول · ١٤٤٨هـ</span>
+  <p class="sub">مجلة الطلاب وأولياء أمورهم. فيها كلمات المدرسة، وقيم السلوك الإيجابي، وبرامج التوجيه والإرشاد، والاختبارات الوطنية، وشهادات الشكر.</p>
+</header>
+
+<nav class="nav" aria-label="تنقل سريع"><div id="nav"></div></nav>
+
+<section class="sec t-violet" id="s-index" data-skip="1">
+  <div class="sh"><h2>فهرس المجلة</h2></div>
+  <div class="idx" id="idx"></div>
+</section>
+
+<section class="sec t-teal" id="s-national" data-short="كلمة عن الوطن">
+  <div class="sh"><span class="n"></span><h2>كلمة عن الوطن</h2></div>
+  <div class="panel letter">
+    <p class="lead">وطننا نعمة نحمد الله عليها، وحبّه يظهر في أعمالنا اليومية قبل كلماتنا.</p>
+    <p>نعيش في المملكة العربية السعودية بأمن وعلم وفرص، بفضل الله ثم بفضل قيادتنا الرشيدة، وفي ظل رؤية ٢٠٣٠ التي جعلت بناء الإنسان أولى أولوياتها. والطالب الصغير اليوم شريك في هذه الرؤية: بدراسته واجتهاده وأخلاقه وحرصه على سمعة مدرسته.</p>
+    <p>يا أبناء الوطن، أنتم مستقبله. اجعلوا كل يوم دراسي خطوة نحو إنجاز يفخر به الوطن، وحافظوا على ممتلكات المدرسة، وكونوا قدوة في الانضباط والاحترام.</p>
+    <p class="sign">حفظ الله بلادنا وقيادتها وشعبها</p>
+  </div>
+  <div class="gal"><b>صور الوطن والاحتفاء باليوم الوطني</b><div class="gg" data-g="national" data-n="4"></div></div>
+</section>
+
+<section class="sec t-coral" id="s-education" data-short="التعليم في المملكة">
+  <div class="sh"><span class="n"></span><h2>كلمة عن التعليم في المملكة العربية السعودية</h2></div>
+  <div class="panel letter">
+    <p class="lead">أولت المملكة التعليم اهتمامًا كبيرًا، وجعلته من أهم ركائز التنمية وبناء الإنسان.</p>
+    <p>تعمل المملكة على توفير تعليم متاح للجميع، وتطوير المناهج والمعلمين والبيئة المدرسية، ضمن رؤية ٢٠٣٠ التي تضع الاستثمار في الإنسان في مقدمة أهدافها.</p>
+    <p>وفي المرحلة الابتدائية يتعلم الطالب القراءة والكتابة والحساب، ويتعلم معها كيف يفكر ويتعاون ويحترم غيره. لذلك لا يكتمل التعليم بالدرجات وحدها، فالقيم والسلوك جزء أصيل منه.</p>
+    <p>نشكر معلمينا على جهدهم، ونذكّر أبناءنا بأن الحضور المنتظم والمراجعة اليومية والسؤال عند الغموض هي أبسط عادات التفوق. وللأسرة دور كبير في المتابعة والتشجيع، فالنجاح يصنعه البيت والمدرسة معًا.</p>
+  </div>
+</section>
+
+<section class="sec t-sun" id="s-online" data-short="التعليم عن بُعد">
+  <div class="sh"><span class="n"></span><h2>كلمة عن التعليم عن بُعد</h2></div>
+  <div class="panel letter">
+    <p class="lead">التعليم الإلكتروني يمنحنا مرونة في الوقت والمكان، ويحتاج إلى التزام من الطالب ومتابعة من الأسرة.</p>
+    <p>عند الدراسة عن بُعد يصبح البيت فصلًا دراسيًا. هذه نصائح تعين الطالب ووليّ أمره:</p>
+  </div>
+  <ul class="tips">
+    <li><b>جدول ثابت</b>ادخل الحصة قبل موعدها بخمس دقائق، وجهّز كتابك ودفترك.</li>
+    <li><b>مكان هادئ</b>اجلس في مكان بعيد عن التلفاز والألعاب.</li>
+    <li><b>شارك في الحصة</b>اسأل معلمك واكتب ملاحظاتك، فالمشاركة تثبّت الفهم.</li>
+    <li><b>احفظ خصوصيتك</b>لا تشارك رابط الحصة أو بياناتك مع أحد.</li>
+    <li><b>أدب الحصة</b>اكتم الصوت عند عدم الحديث، وتكلّم بلغة محترمة.</li>
+    <li><b>مشكلة تقنية؟</b>يبلّغ وليّ الأمر المعلم أو الموجه الطلابي في اليوم نفسه.</li>
+  </ul>
+  <div class="gal"><b>منشورات وإعلانات التعليم عن بُعد</b><div class="gg" data-g="online" data-n="4"></div></div>
+</section>
+
+<section class="sec t-violet" id="s-principal" data-short="كلمة المدير">
+  <div class="sh"><span class="n"></span><h2>كلمة مدير المدرسة</h2></div>
+  <div class="panel tint letter">
+    <p class="lead">أبنائي الطلاب، أهلًا بكم في فصل دراسي جديد.</p>
+    <p>يسعدني أن أقدّم لكم هذه المجلة التي توثّق جهود التوجيه والإرشاد الطلابي وبرامجه في مدرستنا، وتضع بين أيديكم وأيدي أسركم ما يعين على فصل دراسي ناجح. مدرستنا بيتكم الثاني، وهدفنا أن تجدوا فيها العلم والأمان والتشجيع.</p>
+    <p>أشكر المعلمين والإداريين على عملهم المخلص، وأشكر أولياء الأمور على ثقتهم وتعاونهم، وأقول لكل طالب: اجتهد، وكن قدوة لزملائك، ونحن معك في كل خطوة.</p>
+    <p class="sign">أ/ عبدالله يوسف المهناء<span>مدير المدرسة</span></p>
+  </div>
+</section>
+
+<section class="sec t-teal" id="s-counselor" data-short="كلمة الموجه">
+  <div class="sh"><span class="n"></span><h2>كلمة الموجه الطلابي</h2></div>
+  <div class="panel tint letter">
+    <p class="lead">عزيزي الطالب، التوجيه والإرشاد موجود من أجلك.</p>
+    <p>قد تمرّ بك أيام تشعر فيها بصعوبة في درس، أو بخلاف مع زميل، أو بخوف من اختبار، وهذا طبيعي. المهم ألّا تحمل ذلك وحدك. تحدّث مع الموجه الطلابي أو معلمك، فكل ما تقوله يُسمع باهتمام ويُعامل بما يحفظ خصوصيتك وسلامتك.</p>
+    <p>أعددنا لهذا الفصل برامج متنوعة، وأتمنى أن تشاركوا فيها وتستفيدوا منها، وأن تجدوا في هذه المجلة ما يفيدكم ويفيد أسركم.</p>
+    <p class="sign">أ/ أحمد الوباري<span>الموجه الطلابي</span></p>
+  </div>
+</section>
+
+<section class="sec t-coral" id="s-about" data-short="نبذة عن الموجه">
+  <div class="sh"><span class="n"></span><h2>نبذة عن الموجه الطلابي</h2></div>
+  <div class="panel">
+    <ul class="dots">
+      <li>الاسم: أ/ أحمد الوباري</li>
+      <li>المؤهل: <span class="blank">&nbsp;</span></li>
+      <li>سنوات الخبرة في التوجيه والإرشاد: <span class="blank">&nbsp;</span></li>
+    </ul>
+    <p style="margin-top:10px">يشرف على برامج التوجيه والإرشاد في المدرسة، ويستقبل الطلاب في مكتب التوجيه، ويتواصل مع الأسر عند الحاجة. ويعمل في ثلاثة مجالات:</p>
+  </div>
+  <div class="cards">
+    <div class="card" style="--soft:var(--teal-soft)"><h3>الإرشاد النمائي</h3><p>ينمّي مهارات الطالب وشخصيته ويكتشف ميوله.</p></div>
+    <div class="card" style="--soft:var(--sun-soft)"><h3>الإرشاد الوقائي</h3><p>يحمي الطالب من المشكلات قبل وقوعها بالتوعية والحوار.</p></div>
+    <div class="card" style="--soft:var(--coral-soft)"><h3>الإرشاد العلاجي</h3><p>يدعم الطالب الذي يواجه صعوبة دراسية أو سلوكية أو نفسية.</p></div>
+  </div>
+</section>
+
+<section class="sec t-violet" id="s-values" data-short="قيمنا حياة">
+  <div class="sh"><span class="n"></span><h2>القيم التسع والسلوك الإيجابي «قيمنا حياة»</h2></div>
+  <p class="lead">تسع قيم نتعلمها ونمارسها كل يوم، ولكل قيمة مساحة لمنشوراتها.</p>
+  <div class="vals" id="vals"></div>
+  <div class="gal"><b>منشورات برنامج السلوك الإيجابي</b><div class="gg" data-g="positive" data-n="4"></div></div>
+</section>
+
+<section class="sec t-teal" id="s-behavior" data-short="السلوك المتميز">
+  <div class="sh"><span class="n"></span><h2>السلوك المتميز</h2></div>
+  <p class="lead">مبادرة تتجاوز المتوقع من الطالب ويستفيد منها الآخرون.</p>
+  <div class="panel tint" style="--soft:var(--sun-soft);--tone:var(--coral)">
+    <ul class="dots">
+      <li>مساعدة زميل في فهم درس</li>
+      <li>المبادرة بترتيب الفصل أو مساعدة المعلم</li>
+      <li>تمثيل المدرسة في مسابقة أو نشاط</li>
+      <li>الدفاع بلطف عن زميل يتعرض للإساءة</li>
+      <li>إعادة شيء وجده إلى صاحبه أو إلى الإدارة</li>
+    </ul>
+  </div>
+  <p class="note">يُرصد السلوك المتميز ويُكرَّم صاحبه بشهادة شكر في آخر المجلة.</p>
+  <h3 class="sub-h">سلوكي عنوان تميّزي</h3>
+  <div class="gal"><b>تقارير ومنشورات «سلوكي عنوان تميّزي»</b><div class="gg" data-g="sulouki" data-n="4"></div></div>
+</section>
+
+<section class="sec t-sun" id="s-wiqai" data-short="الخطط الوقائية">
+  <div class="sh"><span class="n"></span><h2>الانضباط المدرسي وقواعد السلوك والمواظبة: الخطط الوقائية</h2></div>
+  <div class="gal"><b>التهيئة الإرشادية للطلاب المستجدين (الصف الأول)</b><div class="gg" data-g="w-new" data-n="4"></div></div>
+  <div class="gal"><b>برنامج الانضباط المدرسي – بداية العام</b><div class="gg" data-g="w-disc" data-n="4"></div></div>
+  <div class="gal"><b>قواعد السلوك والمواظبة – توعية الطلاب</b><div class="gg" data-g="w-rules" data-n="4"></div></div>
+  <div class="gal"><b>العودة بعد إجازة الخريف</b><div class="gg" data-g="w-back" data-n="4"></div></div>
+</section>
+
+<section class="sec t-coral" id="s-ilaji" data-short="الخطط العلاجية">
+  <div class="sh"><span class="n"></span><h2>الانضباط المدرسي: الخطط العلاجية ومسابقة وسام الانضباط</h2></div>
+  <div class="gal"><b>التأخر الصباحي والغياب</b><div class="gg" data-g="i-late" data-n="4"></div></div>
+  <div class="gal"><b>استمارات المتابعة</b><div class="gg" data-g="i-forms" data-n="3"></div></div>
+  <div class="gal"><b>الزي المدرسي: هوية وانتماء</b><div class="gg" data-g="i-uniform" data-n="3"></div></div>
+  <div class="gal"><b>تقرير ومنشورات مسابقة وسام الانضباط</b><div class="gg" data-g="i-medal" data-n="4"></div></div>
+</section>
+
+<section class="sec t-violet" id="s-teachers" data-short="ورشة المعلمين">
+  <div class="sh"><span class="n"></span><h2>ورشة عمل المعلمين</h2></div>
+  <p class="lead">لقاء مع معلمي المدرسة حول دورهم في التوجيه والإرشاد ودعم السلوك الإيجابي داخل الفصل.</p>
+  <div class="gal"><b>تقرير الورشة</b><div class="gg" data-g="t-report" data-n="2"></div></div>
+  <div class="gal"><b>العرض التقديمي وصور الورشة</b><div class="gg" data-g="t-photos" data-n="4"></div></div>
+</section>
+
+<section class="sec t-teal" id="s-parents" data-short="لقاء أولياء الأمور">
+  <div class="sh"><span class="n"></span><h2>لقاء أولياء الأمور ١٤٤٨هـ</h2></div>
+  <div class="panel tint letter">
+    <p class="lead">لقاء يعزز الشراكة بين الأسرة والمدرسة، ويدعم الطلاب في مسيرتهم التعليمية والتربوية.</p>
+  </div>
+  <h3 class="sub-h">محاور اللقاء</h3>
+  <ol class="steps">
+    <li><b>المحور الأول</b>قواعد السلوك والمواظبة والمخالفات السلوكية.</li>
+    <li><b>المحور الثاني</b>تعزيز قيمة الانضباط والحضور المبكر.</li>
+    <li><b>المحور الثالث</b>خصائص نمو طلاب المرحلة الابتدائية.</li>
+    <li><b>المحور الرابع</b>السلوك الإيجابي والسلوك المتميز.</li>
+    <li><b>المحور الخامس</b>دور الأسرة في دعم تعليم الأبناء ورفع مستواهم التحصيلي.</li>
+  </ol>
+  <div class="gal"><b>شرائح العرض وصور اللقاء</b><div class="gg" data-g="parents" data-n="5"></div></div>
+</section>
+
+
+<section class="sec t-sun" id="s-nafes" data-short="اختبارات نافس">
+  <div class="sh"><span class="n"></span><h2>الاختبارات الوطنية «نافس»</h2></div>
+  <div class="panel letter">
+    <p>«نافس» اختبارات وطنية تنفذها هيئة تقويم التعليم والتدريب لقياس مستوى الطلاب في المهارات الأساسية، ويختبرها في المرحلة الابتدائية طلاب الصفين الثالث والسادس. وتفيد نتائجها المدرسة في معرفة مواطن القوة وما يحتاج إلى تحسين.</p>
+    <p>«نافس» لا تقيس ذكاءك، بل تقيس ما تعلمته. وهذه خطوات تساعدك:</p>
+  </div>
+  <ul class="tips">
+    <li><b>راجع أولًا بأول</b>عشرون دقيقة يوميًا أفضل من ليلة واحدة قبل الاختبار.</li>
+    <li><b>حلّ نماذج تدريبية</b>تعوّدك على شكل الأسئلة وإدارة الوقت.</li>
+    <li><b>نم مبكرًا</b>النوم الكافي يرفع التركيز.</li>
+    <li><b>تناول فطورك</b>صباح الاختبار يبدأ بوجبة خفيفة وماء.</li>
+    <li><b>اقرأ السؤال مرتين</b>كثير من الأخطاء سببها العجلة.</li>
+    <li><b>إذا شعرت بقلق</b>تحدّث مع الموجه الطلابي أو معلمك.</li>
+  </ul>
+  <div class="gal"><b>صور ومنشورات برنامج «نافس» في المدرسة</b><div class="gg" data-g="nafes" data-n="4"></div></div>
+</section>
+
+<section class="sec t-violet" id="s-quiz" data-short="اختبر نفسك">
+  <div class="sh"><span class="n"></span><h2>اختبر نفسك</h2></div>
+  <div class="panel" id="quiz"></div>
+  <p class="score" id="score" aria-live="polite"></p>
+</section>
+
+<section class="sec t-teal" id="s-cert" data-short="شهادات الشكر">
+  <div class="sh"><span class="n"></span><h2>شهادات الشكر والتقدير</h2></div>
+  <form class="form" id="cf">
+    <label>اسم المكرَّم<input id="cName" autocomplete="off" placeholder="اكتب الاسم"></label>
+    <label>الصفة<select id="cRole"><option>الطالب</option><option>المعلم</option><option>وليّ الأمر</option></select></label>
+    <label>سبب الشكر<select id="cWhy">
+      <option>لسلوكه المتميز وتعاونه مع زملائه</option>
+      <option>لانضباطه في الحضور والزي المدرسي</option>
+      <option>لمشاركته المتميزة في برامج التوجيه والإرشاد</option>
+      <option>لجهوده المخلصة في دعم برامج التوجيه والإرشاد</option>
+      <option>لتعاونه المثمر مع المدرسة</option>
+    </select></label>
+  </form>
+  <div class="cert"><div class="cert-in">
+    <p class="cert-k">مدرسة حكيم بن حزام الابتدائية · التوجيه والإرشاد الطلابي</p>
+    <p class="cert-t">شهادة شكر وتقدير</p>
+    <p>يسرّ المدرسة أن تقدّم الشكر والتقدير إلى <span id="oRole">الطالب</span></p>
+    <p class="cert-name" id="oName">اسم المكرَّم</p>
+    <p id="oWhy">لسلوكه المتميز وتعاونه مع زملائه</p>
+    <div class="cert-sig">
+      <p>الموجه الطلابي<span>أحمد الوباري</span></p>
+      <p>مدير المدرسة<span>عبدالله يوسف المهناء</span></p>
+    </div>
+  </div></div>
+  <p class="note">اكتب الاسم واختر السبب، ثم خذ صورة للشاشة لطباعة الشهادة أو إرسالها.</p>
+</section>
+
+<section class="sec t-sun" id="s-end" data-short="شارك المجلة">
+  <div class="sh"><span class="n"></span><h2>شارك المجلة</h2></div>
+  <div class="panel letter">
+    <p>شاركوا رابط المجلة مع أولياء الأمور في مجموعات الفصول.</p>
+    <input class="linkbox" id="lnk" readonly aria-label="رابط المجلة">
+    <button class="btn" type="button" id="copy" style="align-self:flex-start">نسخ الرابط</button>
+    <p class="note" id="copied" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>مدرسة حكيم بن حزام الابتدائية · الإدارة العامة للتعليم بمحافظة الأحساء · الفصل الدراسي الأول ١٤٤٨هـ</footer>
+</div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<div class="lb" id="lb" hidden><button type="button" id="lbx" aria-label="إغلاق">×</button><img id="lbi" alt=""></div>
+
+<script>
+{
+/* الصور: تُرفع من الصفحة وتُحفظ في مخزن المجلة، ويراها كل من يفتح الرابط */
+const PHOTOS = {};          // مفتاح المعرض -> [{doc, id, type}]
+let ASSETS = null, DB = null, busy = {};
+
+const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8.6l4-4 3 3 2.5-2.5L19 16.6V7H5zm11 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>';
+const ph = (n) => Array.from({length:n}, (_, i) => `<div class="ph"><div>${icon}مكان صورة ${n>1?(i+1).toLocaleString('ar-EG'):''}</div></div>`).join('');
+const AR = n => n.toLocaleString('ar-EG');
+
+function fillGal(el){
+  const key = el.dataset.g, items = PHOTOS[key] || [];
+  el.textContent = '';
+  items.forEach((it, i) => {
+    const box = document.createElement('div'); box.className = 'tw';
+    const src = it.src || '/_blob/' + encodeURIComponent(it.id);
+    if ((it.type||'').startsWith('video/')){
+      const v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = src; v.className = 'vid';
+      box.appendChild(v);
+    } else {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'thumb';
+      b.setAttribute('aria-label', 'فتح الصورة ' + AR(i+1));
+      const im = document.createElement('img'); im.alt = 'صورة ' + AR(i+1); im.loading = 'lazy'; im.src = src;
+      b.appendChild(im); b.addEventListener('click', () => openLb(src)); box.appendChild(b);
+    }
+    if (ASSETS && DB){
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'حذف';
+      d.addEventListener('click', () => askDelete(d, it)); box.appendChild(d);
+    }
+    el.appendChild(box);
+  });
+  if (!items.length && !(ASSETS && DB)) el.insertAdjacentHTML('beforeend', ph(+el.dataset.n || 3));
+  if (ASSETS && DB){
+    const lab = document.createElement('label'); lab.className = 'add';
+    lab.innerHTML = icon + '<span>' + (busy[key] || 'إضافة صور') + '</span>';
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*'; inp.multiple = true; inp.hidden = true;
+    inp.disabled = !!busy[key];
+    inp.addEventListener('change', () => upload(key, [...inp.files]));
+    lab.appendChild(inp); el.appendChild(lab);
+  }
+}
+const renderAll = () => document.querySelectorAll('.gg[data-g]').forEach(fillGal);
+
+/* تصغير الصور الكبيرة قبل الرفع حتى تفتح المجلة بسرعة */
+function shrink(file){
+  return new Promise(res => {
+    if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') return res(file);
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const max = 1800, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      if (k === 1 && file.size < 1.5e6){ URL.revokeObjectURL(url); return res(file); }
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => res(b || file), 'image/jpeg', .86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+    img.src = url;
+  });
+}
+
+async function upload(key, files){
+  if (!files.length) return;
+  let done = 0, failed = 0;
+  for (const f of files){
+    busy[key] = `جارٍ الرفع ${AR(done+1)} من ${AR(files.length)}…`; renderAll();
+    try{
+      const blob = await shrink(f);
+      const up = await ASSETS.upload(blob);
+      await DB.collection('photos').add({ g: key, id: up.id, type: up.contentType || blob.type || f.type, t: Date.now() });
+    }catch(e){ failed++; }
+    done++;
+  }
+  delete busy[key]; renderAll();
+  note(failed ? `تعذّر رفع ${AR(failed)} من ${AR(files.length)}. تأكد أن حجم الملف أقل من ٢٠ ميجابايت وحاول مرة أخرى.` : `تمت إضافة ${AR(files.length)} ${files.length>1?'ملفات':'ملف'}.`);
+}
+
+function askDelete(btn, it){
+  if (btn.dataset.sure){
+    btn.disabled = true;
+    DB.doc('photos/' + it.doc).delete()
+      .then(() => ASSETS.delete(it.id).catch(()=>{}))
+      .catch(() => { note('تعذّر الحذف، حاول مرة أخرى.'); btn.disabled = false; });
+    return;
+  }
+  btn.dataset.sure = '1'; btn.textContent = 'تأكيد الحذف'; btn.classList.add('sure');
+  setTimeout(() => { delete btn.dataset.sure; btn.textContent = 'حذف'; btn.classList.remove('sure'); }, 3500);
+}
+
+const toast = document.getElementById('toast');
+let toastT;
+function note(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>toast.hidden = true, 4500); }
+
+/* نسخة GitHub Pages: تقرأ الصور من مجلد images/<اسم القسم>/ في المستودع */
+const GH = { owner: 'abdalhejji-hash', repo: 'alhejji', branch: 'main', dir: 'hakim-magazine/images/' };
+async function loadGitHub(){
+  try{
+    const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/git/trees/${GH.branch}?recursive=1`);
+    if (!r.ok) throw 0;
+    const j = await r.json();
+    (j.tree || []).filter(t => t.type === 'blob' && t.path.startsWith(GH.dir))
+      .map(t => t.path.slice(GH.dir.length)).sort()
+      .forEach(rel => {
+        const i = rel.indexOf('/'); if (i < 1) return;
+        const key = rel.slice(0, i), name = rel.slice(i + 1);
+        const ext = (name.split('.').pop() || '').toLowerCase();
+        const type = ['mp4','webm','mov','m4v'].includes(ext) ? 'video/' + ext
+                   : ['jpg','jpeg','png','webp','gif','avif'].includes(ext) ? 'image/' + ext : '';
+        if (!type) return;
+        (PHOTOS[key] = PHOTOS[key] || []).push({ src: 'images/' + key + '/' + name.split('/').map(encodeURIComponent).join('/'), type });
+      });
+    renderAll();
+  }catch(_){ /* تبقى أماكن الصور فارغة */ }
+}
+
+async function startPhotos(){
+  if (/github\.io$/.test(location.hostname)) return loadGitHub();
+  if (!window.claude || !window.claude.use) return;
+  try{ DB = await window.claude.use('db'); }catch(_){ DB = null; }
+  if (!DB) return;
+  try{ ASSETS = await window.claude.use('assets'); }catch(_){ ASSETS = null; }
+  if (ASSETS) document.body.classList.add('can-edit');
+  renderAll();
+  const timer = setTimeout(() => note('تعذّر تحميل الصور الآن، أعد فتح المجلة بعد قليل.'), 10000);
+  DB.collection('photos').orderBy('t').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    for (const k in PHOTOS) delete PHOTOS[k];
+    snap.docs.forEach(d => {
+      const x = d.data() || {};
+      if (typeof x.g !== 'string' || typeof x.id !== 'string') return;
+      (PHOTOS[x.g] = PHOTOS[x.g] || []).push({ doc: d.id, id: x.id, type: String(x.type || '') });
+    });
+    renderAll();
+  }, () => { clearTimeout(timer); });
+}
+
+/* القيم */
+const VALUES = [
+  ['الاحترام','أحترم معلمي وزملائي وأتحدث بأدب.'],
+  ['المسؤولية','أنجز واجباتي وأحافظ على أدواتي.'],
+  ['الانضباط','أحضر مبكرًا وألتزم بالزي والنظام.'],
+  ['الصدق','أقول الحقيقة ولو كانت صعبة.'],
+  ['الأمانة','أحافظ على ممتلكات غيري وأعيد ما ليس لي.'],
+  ['التعاون','أساعد زملائي ونعمل معًا بروح الفريق.'],
+  ['الإتقان','أؤدي عملي بأحسن ما أستطيع.'],
+  ['المواطنة والانتماء','أحب وطني وأفخر بهويتي وأخدم مجتمعي.'],
+  ['التسامح','أعفو عن زميلي وأتقبّل اختلاف الآخرين.']
+];
+const tones = ['t-teal','t-violet','t-coral','t-sun'];
+document.getElementById('vals').innerHTML = VALUES.map((v,i)=>`
+  <article class="val ${tones[i%4]}">
+    <div class="val-h"><span class="n">${(i+1).toLocaleString('ar-EG')}</span><h3>${v[0]}</h3></div>
+    <p>${v[1]}</p>
+    <div class="gal"><b>منشورات قيمة ${v[0]}</b><div class="gg" data-g="val-${i+1}" data-n="2"></div></div>
+  </article>`).join('');
+
+/* تعبئة أماكن الصور */
+document.querySelectorAll('.gg[data-g]').forEach(fillGal);
+
+/* عارض الصور */
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+function openLb(src){ lbi.src = src; lb.hidden = false; }
+document.getElementById('lbx').addEventListener('click',()=>lb.hidden=true);
+lb.addEventListener('click',e=>{ if(e.target===lb) lb.hidden=true; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') lb.hidden=true; });
+startPhotos();
+
+/* الترقيم والفهرس والتنقل */
+const secs = [...document.querySelectorAll('.sec:not([data-skip])')];
+secs.forEach((s,i)=>{ s.querySelector('.sh .n').textContent = (i+1).toLocaleString('ar-EG'); });
+document.getElementById('idx').innerHTML = secs.map((s,i)=>`<a href="#${s.id}" class="${[...s.classList].find(c=>c.startsWith('t-'))}"><span class="n">${(i+1).toLocaleString('ar-EG')}</span>${s.querySelector('h2').textContent}</a>`).join('');
+document.getElementById('nav').innerHTML = '<a href="#s-index">الفهرس</a>' + secs.map(s=>`<a href="#${s.id}">${s.dataset.short}</a>`).join('');
+
+/* الاختبار */
+const Q = [
+  ['تأخرتَ عن الطابور الصباحي، ما التصرف الصحيح؟',['أدخل الفصل دون إخبار أحد','أتوجه للإدارة وأستأذن ثم أحرص على الحضور مبكرًا','أعود إلى البيت'],1,'الانضباط يعني الاعتراف بالتأخر والحرص على عدم تكراره.'],
+  ['وجدتَ محفظة زميلك في الساحة، ماذا تفعل؟',['أسلّمها لصاحبها أو للإدارة','أتركها مكانها','آخذها لنفسي'],0,'هذه قيمة الأمانة: نعيد ما ليس لنا إلى صاحبه.'],
+  ['زميلك يتعرض للسخرية من الآخرين، ماذا تفعل؟',['أضحك معهم','أدافع عنه بلطف وأخبر المعلم أو الموجه','أبتعد ولا أهتم'],1,'الوقوف مع الزميل وإبلاغ الكبار يوقف التنمر.'],
+  ['ما أفضل طريقة للاستعداد لاختبار «نافس»؟',['المذاكرة ليلة الاختبار فقط','المراجعة اليومية وحل نماذج تدريبية والنوم المبكر','السهر على الألعاب'],1,'المراجعة المنتظمة والنوم الكافي يرفعان التركيز.']
+];
+let score = 0, done = 0;
+const qz = document.getElementById('quiz');
+qz.innerHTML = Q.map((q,i)=>`<div class="q"><h3>${(i+1).toLocaleString('ar-EG')}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="why" id="why${i}"></p></div>`).join('');
+qz.addEventListener('click',e=>{
+  const b = e.target.closest('.opt'); if(!b) return;
+  const i = +b.dataset.q, j = +b.dataset.o, q = Q[i];
+  const box = b.parentElement.querySelectorAll('.opt');
+  box.forEach(x=>x.disabled=true); box[q[2]].classList.add('right');
+  if(j===q[2]) score++; else b.classList.add('wrong');
+  document.getElementById('why'+i).textContent = q[3];
+  done++;
+  if(done===Q.length) document.getElementById('score').textContent = `نتيجتك: ${score.toLocaleString('ar-EG')} من ${Q.length.toLocaleString('ar-EG')}`;
+});
+
+/* الشهادة */
+const cName = document.getElementById('cName'), cRole = document.getElementById('cRole'), cWhy = document.getElementById('cWhy');
+function cert(){
+  document.getElementById('oName').textContent = cName.value.trim() || 'اسم المكرَّم';
+  document.getElementById('oRole').textContent = cRole.value;
+  document.getElementById('oWhy').textContent = cWhy.value;
+}
+[cName,cRole,cWhy].forEach(x=>x.addEventListener('input',cert));
+document.getElementById('cf').addEventListener('submit',e=>e.preventDefault());
+
+/* الرابط */
+const lnk = document.getElementById('lnk');
+lnk.value = location.href.split('#')[0];
+document.getElementById('copy').addEventListener('click',async()=>{
+  const out = document.getElementById('copied');
+  try{ await navigator.clipboard.writeText(lnk.value); out.textContent='تم نسخ الرابط.'; }
+  catch(_){ lnk.select(); out.textContent='حدّد الرابط وانسخه يدويًا.'; }
+});
+}
+</script>
+</body>
+</html>
