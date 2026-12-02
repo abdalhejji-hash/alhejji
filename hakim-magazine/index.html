@@ -13,22 +13,22 @@
 @font-face{font-family:'IBM Plex Sans Arabic';src:url(fonts/IBMPlexSansArabic-SemiBold.ttf) format('truetype');font-weight:100 900;font-display:swap}
 :root{
   color-scheme:light;
-  --bg:#F5F3FF;--surface:#fff;--ink:#1E1B4B;--muted:#58557F;--line:#DCD6F5;
-  --teal:#0E9A91;--violet:#6642DB;--coral:#E9584B;--sun:#E0A21C;
-  --teal-soft:#D5F2EF;--violet-soft:#E6DFFF;--coral-soft:#FFE0DB;--sun-soft:#FFEFC6;
-  --cover:#2B2373;--cover-sub:#CFC8FF;--btn:#6642DB;--btn-ink:#fff;--good:#0B7F55;--bad:#C23B30;
+  --bg:#F8F4EC;--surface:#fff;--ink:#1D2B27;--muted:#56625D;--line:#E6DCCB;
+  --teal:#2A78B0;--violet:#0B6B5A;--coral:#C8571F;--sun:#B07A12;
+  --teal-soft:#E1EEF8;--violet-soft:#DDF0EA;--coral-soft:#FBE6DA;--sun-soft:#F6EBD2;
+  --cover:#0A4A3F;--cover-sub:#E9F2EE;--btn:#0B6B5A;--btn-ink:#fff;--good:#0B7F55;--bad:#B93A2E;
   --fd:'IBM Plex Sans Arabic',Tahoma,sans-serif;--fb:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  color-scheme:dark;--bg:#131130;--surface:#1D1A45;--ink:#EFECFF;--muted:#ADA9D8;--line:#35306F;
-  --teal:#3FD0C5;--violet:#AB92FF;--coral:#FF8D82;--sun:#FFD16B;
-  --teal-soft:#173A3E;--violet-soft:#2C2668;--coral-soft:#4A2631;--sun-soft:#463A1B;
-  --cover:#0D0B26;--cover-sub:#B9B2F0;--btn:#AB92FF;--btn-ink:#16123A;--good:#59DDA5;--bad:#FF8D82}}
+  color-scheme:dark;--bg:#111917;--surface:#1A2421;--ink:#F1EDE4;--muted:#B2BAB3;--line:#2D3A36;
+  --teal:#7DB7E3;--violet:#5CC7A9;--coral:#F09A6A;--sun:#E6C06E;
+  --teal-soft:#172C3A;--violet-soft:#173A31;--coral-soft:#3D2519;--sun-soft:#382D16;
+  --cover:#082F28;--cover-sub:#D7E6E0;--btn:#5CC7A9;--btn-ink:#0B201B;--good:#59DDA5;--bad:#FF8D82}}
 :root[data-theme=dark]{
-  color-scheme:dark;--bg:#131130;--surface:#1D1A45;--ink:#EFECFF;--muted:#ADA9D8;--line:#35306F;
-  --teal:#3FD0C5;--violet:#AB92FF;--coral:#FF8D82;--sun:#FFD16B;
-  --teal-soft:#173A3E;--violet-soft:#2C2668;--coral-soft:#4A2631;--sun-soft:#463A1B;
-  --cover:#0D0B26;--cover-sub:#B9B2F0;--btn:#AB92FF;--btn-ink:#16123A;--good:#59DDA5;--bad:#FF8D82}
+  color-scheme:dark;--bg:#111917;--surface:#1A2421;--ink:#F1EDE4;--muted:#B2BAB3;--line:#2D3A36;
+  --teal:#7DB7E3;--violet:#5CC7A9;--coral:#F09A6A;--sun:#E6C06E;
+  --teal-soft:#172C3A;--violet-soft:#173A31;--coral-soft:#3D2519;--sun-soft:#382D16;
+  --cover:#082F28;--cover-sub:#D7E6E0;--btn:#5CC7A9;--btn-ink:#0B201B;--good:#59DDA5;--bad:#FF8D82}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--fb);overflow-x:clip;
@@ -38,17 +38,16 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 .wrap{max-width:960px;margin-inline:auto;display:flex;flex-direction:column;gap:30px}
 .t-teal{--tone:var(--teal);--soft:var(--teal-soft)}.t-violet{--tone:var(--violet);--soft:var(--violet-soft)}
 .t-coral{--tone:var(--coral);--soft:var(--coral-soft)}.t-sun{--tone:var(--sun);--soft:var(--sun-soft)}
-.cover{position:relative;overflow:hidden;background:var(--cover);color:#fff;border-radius:0 0 36px 36px;
-  padding:calc(56px + env(safe-area-inset-top)) 28px 44px;display:flex;flex-direction:column;gap:16px}
-.blob{position:absolute;border-radius:50%;pointer-events:none}
-.b1{width:210px;height:210px;background:var(--teal);inset-inline-start:-70px;top:-60px;opacity:.85}
-.b2{width:130px;height:130px;background:var(--sun);inset-inline-end:-30px;top:110px}
-.b3{width:90px;height:90px;background:var(--coral);inset-inline-start:24%;bottom:-40px}
-.b4{width:56px;height:56px;border:8px solid var(--violet);inset-inline-end:26%;bottom:30px}
-.cover>*:not(.blob){position:relative}
-.school{font-weight:800;font-size:1.15rem;color:var(--cover-sub)}
-.cover h1{font:400 clamp(2.5rem,9vw,4.6rem)/1.15 var(--fd);text-wrap:balance}
-.term{align-self:flex-start;background:#fff;color:#2B2373;padding:6px 18px;border-radius:999px;font-weight:800}
+.cover{position:relative;overflow:hidden;background:var(--cover);color:#fff;border-radius:0 0 32px 32px;
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left)));min-height:min(88vh,640px);
+  padding:calc(40px + env(safe-area-inset-top)) 28px 40px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--cover) 8%,rgba(8,47,40,.82) 38%,rgba(8,47,40,.15) 72%,rgba(8,47,40,0))}
+.cover-in{position:relative;z-index:1;max-width:960px;width:100%;margin-inline:auto;display:flex;flex-direction:column;gap:14px}
+.school{font-weight:800;font-size:1.05rem;color:var(--cover-sub);display:flex;align-items:center;gap:10px}
+.school::before{content:"";width:28px;height:4px;border-radius:4px;background:#E6C06E}
+.cover h1{font:400 clamp(2.4rem,8.5vw,4.4rem)/1.15 var(--fd);text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.term{align-self:flex-start;background:#E6C06E;color:#2A2008;padding:6px 18px;border-radius:999px;font-weight:800}
 .sub{max-width:36em;color:var(--cover-sub)}
 .nav{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
 .nav div{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
@@ -103,7 +102,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 .adm-fab svg{width:24px;height:24px;fill:currentColor}
 .adm-fab.on{background:var(--good)}
 .adm-fab[hidden],.adm[hidden],.adm-box label[hidden]{display:none}
-.adm{position:fixed;inset:0;z-index:55;background:rgba(15,10,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.adm{position:fixed;inset:0;z-index:55;background:rgba(6,24,20,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 .adm-box{width:100%;max-width:460px;background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
 .adm-box h2{margin:0;font-size:1.15rem}
 .adm-box p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
@@ -111,7 +110,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 .adm-box input{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr}
 .adm-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(15,10,30,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,24,20,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px}
 .lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lb button{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1.6rem;cursor:pointer}
 .btn{font:inherit;font-weight:700;min-height:44px;padding:5px 18px;border-radius:999px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btn-ink);cursor:pointer}
@@ -143,11 +142,13 @@ footer{text-align:center;color:var(--muted);font-size:.92rem}
 <div class="wrap">
 
 <header class="cover">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  <img class="cover-img" src="assets/school.jpg" alt="مبنى مدرسة حكيم بن حزام الابتدائية" fetchpriority="high">
+  <div class="cover-in">
   <p class="school">مدرسة حكيم بن حزام الابتدائية · الأحساء</p>
   <h1>مجلة التوجيه والإرشاد الطلابي</h1>
   <span class="term">الفصل الدراسي الأول · ١٤٤٨هـ</span>
   <p class="sub">مجلة الطلاب وأولياء أمورهم. فيها كلمات المدرسة، وقيم السلوك الإيجابي، وبرامج التوجيه والإرشاد، والاختبارات الوطنية، وشهادات الشكر.</p>
+  </div>
 </header>
 
 <nav class="nav" aria-label="تنقل سريع"><div id="nav"></div></nav>
