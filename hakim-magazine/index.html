@@ -110,6 +110,15 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 .adm-box input{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr}
 .adm-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ed-on [data-e]{outline:2px dashed var(--tone,var(--violet));outline-offset:4px;border-radius:8px;cursor:text}
+.ed-on [data-e]:focus{outline-style:solid;background:color-mix(in srgb,var(--surface) 85%,var(--tone,var(--violet)))}
+.ed-item{position:relative}
+.ed-x{position:absolute;inset-inline-end:-6px;top:-10px;width:28px;height:28px;border-radius:50%;border:none;background:var(--bad);color:#fff;font:700 16px/1 var(--fb);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.ed-x.sure{width:auto;padding:0 10px;border-radius:999px;font-size:.8rem}
+.ed-add{align-self:flex-start;font:inherit;font-size:.9rem;min-height:40px;padding:4px 14px;border-radius:999px;border:2px dashed var(--tone,var(--violet));background:var(--surface);color:var(--ink);cursor:pointer}
+.ed-bar{position:fixed;inset-inline-start:80px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;align-items:center}
+.ed-bar[hidden]{display:none}
+.ed-bar .btn{box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,24,20,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px}
 .lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lb button{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1.6rem;cursor:pointer}
@@ -362,6 +371,7 @@ footer{text-align:center;color:var(--muted);font-size:.92rem}
 
 <p class="toast" id="toast" role="status" hidden></p>
 <button type="button" class="adm-fab" id="admFab" aria-label="أدوات الموجه" title="أدوات الموجه" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<div class="ed-bar" id="edBar" hidden><button type="button" class="btn" id="edSave">حفظ النصوص</button></div>
 <div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
   <div class="adm-box">
     <h2 id="admT">أدوات الموجه الطلابي</h2>
@@ -462,6 +472,7 @@ async function upload(key, files){
     done++;
   }
   delete busy[key]; renderAll();
+  if (ON_GH && done > failed) ghManifest();
   note(failed ? `تعذّر رفع ${AR(failed)} من ${AR(files.length)}. تأكد أن حجم الملف أقل من ٢٠ ميجابايت وحاول مرة أخرى.` : `تمت إضافة ${AR(files.length)} ${files.length>1?'ملفات':'ملف'}.` + (ON_GH ? ' تظهر للزوار خلال دقيقة أو دقيقتين.' : ''));
 }
 
@@ -503,7 +514,18 @@ async function loadGitHub(){
         (PHOTOS[key] = PHOTOS[key] || []).push({ src: 'images/' + key + '/' + name.split('/').map(encodeURIComponent).join('/'), type, path: GH.dir + rel, sha: sha[GH.dir + rel] });
       });
     renderAll();
-  }catch(_){ /* تبقى أماكن الصور فارغة */ }
+  }catch(_){
+    try{ // احتياط: القائمة المحفوظة على الموقع
+      const r = await fetch('images/index.json', { cache: 'no-store' }); if (!r.ok) return;
+      const list = await r.json();
+      for (const key in list) (list[key] || []).forEach(name => {
+        const ext = (name.split('.').pop() || '').toLowerCase();
+        const type = ['mp4','webm','mov','m4v'].includes(ext) ? 'video/' + ext : 'image/' + ext;
+        (PHOTOS[key] = PHOTOS[key] || []).push({ src: 'images/' + encodeURIComponent(key) + '/' + encodeURIComponent(name), type });
+      });
+      renderAll();
+    }catch(_){ /* تبقى أماكن الصور فارغة */ }
+  }
 }
 
 /* الكتابة في GitHub (للموجه فقط، بمفتاح محفوظ على جهازه) */
@@ -523,12 +545,23 @@ async function ghUpload(key, blob, f){
   const j = await r.json();
   (PHOTOS[key] = PHOTOS[key] || []).push({ src: URL.createObjectURL(blob), type: t.startsWith('video/') ? t : 'image/' + ext, path, sha: j.content && j.content.sha });
 }
+/* قائمة احتياطية بالصور تُقرأ إذا تجاوز الزوار حد طلبات GitHub */
+async function ghManifest(){
+  try{
+    const list = {};
+    for (const k in PHOTOS) list[k] = PHOTOS[k].filter(x => x.path).map(x => x.path.slice(GH.dir.length + k.length + 1));
+    const path = GH.dir + 'index.json';
+    const g = await fetch(ghUrl(path) + '?ref=' + GH.branch, { headers: ghHead(), cache: 'no-store' });
+    const sha = g.ok ? (await g.json()).sha : undefined;
+    await fetch(ghUrl(path), { method: 'PUT', headers: ghHead(true), body: JSON.stringify({ message: 'تحديث قائمة الصور', content: btoa(unescape(encodeURIComponent(JSON.stringify(list)))), branch: GH.branch, sha }) });
+  }catch(_){}
+}
 async function ghDelete(it){
   const r = await fetch(ghUrl(it.path), { method: 'DELETE', headers: ghHead(true),
     body: JSON.stringify({ message: 'حذف صورة', sha: it.sha, branch: GH.branch }) });
   if (!r.ok) throw r.status;
   for (const k in PHOTOS) PHOTOS[k] = PHOTOS[k].filter(x => x !== it);
-  renderAll(); note('تم الحذف. يختفي عند الزوار خلال دقيقة أو دقيقتين.');
+  renderAll(); ghManifest(); note('تم الحذف. يختفي عند الزوار خلال دقيقة أو دقيقتين.');
 }
 
 /* أيقونة الموجه: لا تظهر للزوار. تُفتح أول مرة بإضافة ‎#admin‎ لآخر الرابط أو بالضغط ٥ مرات على تذييل الصفحة */
@@ -536,7 +569,7 @@ const fab = document.getElementById('admFab'), adm = document.getElementById('ad
 const admMsg = document.getElementById('admMsg'), admGo = document.getElementById('admGo');
 const admTok = document.getElementById('admTok'), admTokWrap = document.getElementById('admTokWrap');
 function showFab(){ LS.set('hk-admin', '1'); fab.hidden = false; }
-function setEdit(on){ EDIT = on; fab.classList.toggle('on', on); fab.setAttribute('aria-label', on ? 'أدوات الموجه (وضع التعديل مفعّل)' : 'أدوات الموجه'); renderAll(); }
+function setEdit(on){ EDIT = on; textEdit(on); fab.classList.toggle('on', on); fab.setAttribute('aria-label', on ? 'أدوات الموجه (وضع التعديل مفعّل)' : 'أدوات الموجه'); renderAll(); }
 /* كلمة السر: مفتاح GitHub محفوظ في lock.json مشفّرًا بكلمة السر، فلا يُفتح إلا بها */
 const $ = id => document.getElementById(id);
 const admPw = $('admPw'), admPw2 = $('admPw2');
@@ -564,9 +597,9 @@ function showFields(tok, pw, pw2){ admTokWrap.hidden = !tok; $('admPwWrap').hidd
 async function openAdm(){
   adm.hidden = false; showFields(false, false, false);
   const loggedIn = !ON_GH || LS.get('hk-gh-token');
-  if (EDIT){ admMsg.textContent = 'وضع التعديل مفعّل: تظهر لك أزرار الإضافة والحذف تحت كل قسم، ولا يراها الزوار.'; admGo.textContent = 'إنهاء التعديل'; return admGo.focus(); }
+  if (EDIT){ admMsg.textContent = 'وضع التعديل مفعّل: اضغط على أي نص محاط بخط متقطع لتعديله، واستخدم أزرار الإضافة والحذف. لا يرى الزوار هذه الأدوات.'; admGo.textContent = 'حفظ وإنهاء التعديل'; return admGo.focus(); }
   if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'التعديل متاح لصاحب المجلة فقط.'; admGo.textContent = 'بدء التعديل'; return admGo.focus(); }
-  if (loggedIn){ admMsg.textContent = 'ابدأ وضع التعديل لإضافة الصور وحذفها. لا يرى الزوار هذه الأدوات.'; admGo.textContent = 'بدء التعديل'; return admGo.focus(); }
+  if (loggedIn){ admMsg.textContent = 'ابدأ وضع التعديل لتعديل النصوص وإضافة الصور وحذفها. لا يرى الزوار هذه الأدوات.'; admGo.textContent = 'بدء التعديل'; return admGo.focus(); }
   admMsg.textContent = 'جارٍ التحميل…'; admGo.disabled = true;
   if (LOCK === undefined) await loadLock();
   admGo.disabled = false;
@@ -580,7 +613,7 @@ document.getElementById('admClose').addEventListener('click', closeAdm);
 adm.addEventListener('click', e => { if (e.target === adm) closeAdm(); });
 adm.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdm(); });
 admGo.addEventListener('click', async () => {
-  if (EDIT){ setEdit(false); closeAdm(); return; }
+  if (EDIT){ if (TXT.dirty && !(await saveTexts())) return; setEdit(false); closeAdm(); return; }
   if (ON_GH && !LS.get('hk-gh-token')){
     if (!LOCK && LOCK !== null) return openAdm();
     const pw = admPw.value;
@@ -613,7 +646,7 @@ admGo.addEventListener('click', async () => {
     loadGitHub();
   }
   if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'لا تملك صلاحية التعديل في هذه النسخة.'; return; }
-  setEdit(true); closeAdm(); note('وضع التعديل مفعّل. الأزرار تظهر لك فقط.');
+  setEdit(true); closeAdm(); note('وضع التعديل مفعّل. اضغط على أي نص لتعديله.');
 });
 document.getElementById('admForget').addEventListener('click', () => {
   LS.del('hk-admin'); LS.del('hk-gh-token'); setEdit(false); adm.hidden = true; fab.hidden = true;
@@ -680,7 +713,13 @@ startPhotos();
 /* الترقيم والفهرس والتنقل */
 const secs = [...document.querySelectorAll('.sec:not([data-skip])')];
 secs.forEach((s,i)=>{ s.querySelector('.sh .n').textContent = (i+1).toLocaleString('ar-EG'); });
-document.getElementById('idx').innerHTML = secs.map((s,i)=>`<a href="#${s.id}" class="${[...s.classList].find(c=>c.startsWith('t-'))}"><span class="n">${(i+1).toLocaleString('ar-EG')}</span>${s.querySelector('h2').textContent}</a>`).join('');
+function buildIdx(){
+  const idx = document.getElementById('idx'); idx.textContent = '';
+  secs.forEach((s,i) => { const a = document.createElement('a'); a.href = '#' + s.id; a.className = [...s.classList].find(c=>c.startsWith('t-')) || '';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = (i+1).toLocaleString('ar-EG');
+    a.append(n, s.querySelector('h2').textContent); idx.appendChild(a); });
+}
+buildIdx();
 document.getElementById('nav').innerHTML = '<a href="#s-index">الفهرس</a>' + secs.map(s=>`<a href="#${s.id}">${s.dataset.short}</a>`).join('');
 
 /* الاختبار */
@@ -722,6 +761,133 @@ document.getElementById('copy').addEventListener('click',async()=>{
   try{ await navigator.clipboard.writeText(lnk.value); out.textContent='تم نسخ الرابط.'; }
   catch(_){ lnk.select(); out.textContent='حدّد الرابط وانسخه يدويًا.'; }
 });
+
+/* ===== تعديل النصوص (للموجه فقط) ===== */
+const TXT = { dirty: false, sha: null, saving: false };
+const EDSEL = '.sh h2, .panel, ul.tips, ul.dots, ol.steps, .cards, :scope > p.lead, :scope > p.note, h3.sub-h, .gal > b, .val h3, .val > p, .cert-sig';
+// مفاتيح ثابتة لكل جزء نصي: اسم القسم + ترتيبه
+document.querySelectorAll('.sec:not(#s-index)').forEach(sec => {
+  const list = [...sec.querySelectorAll(EDSEL)].filter(el => !el.querySelector('input,button,select,.gg,#vals,#quiz'));
+  list.filter(el => !list.some(o => o !== el && o.contains(el))).forEach((el, i) => el.dataset.e = sec.id + ':' + i);
+});
+// تنظيف النص المحفوظ: وسوم بسيطة فقط
+const OK_TAG = new Set(['P','B','STRONG','EM','I','SPAN','LI','BR','H3','DIV']);
+const OK_CLS = new Set(['lead','sign','card','blank','note']);
+function clean(html){
+  const t = document.createElement('template'); t.innerHTML = String(html);
+  (function walk(node){
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) return;
+      if (c.nodeType !== 1 || c.classList.contains('ed-ui')){ c.remove(); return; }
+      if (!OK_TAG.has(c.tagName)){ c.replaceWith(document.createTextNode(c.textContent)); return; }
+      [...c.attributes].forEach(a => {
+        if (a.name === 'class'){ const k = a.value.split(/\s+/).filter(x => OK_CLS.has(x)); k.length ? c.setAttribute('class', k.join(' ')) : c.removeAttribute('class'); }
+        else if (a.name === 'style' && /^--soft:var\(--[a-z-]+\);?$/.test(a.value.trim())) {}
+        else c.removeAttribute(a.name);
+      });
+      walk(c);
+    });
+  })(t.content);
+  return t.innerHTML;
+}
+function applyTexts(map){
+  if (!map || typeof map !== 'object') return;
+  for (const k in map){ const el = document.querySelector('[data-e="' + CSS.escape(k) + '"]'); if (el && typeof map[k] === 'string') el.innerHTML = clean(map[k]); }
+  buildIdx();
+}
+function collectTexts(){
+  const map = {};
+  document.querySelectorAll('[data-e]').forEach(el => { map[el.dataset.e] = clean(el.innerHTML); });
+  return map;
+}
+// عناصر يمكن إضافتها وحذفها داخل كل جزء
+const itemsOf = el => el.matches('ul,ol') ? [...el.children].filter(c => c.tagName === 'LI')
+  : el.matches('.cards') ? [...el.children].filter(c => c.classList.contains('card'))
+  : el.matches('.panel') ? [...el.children].filter(c => c.tagName === 'P') : [];
+function decorate(el){
+  el.querySelectorAll('.ed-ui').forEach(x => x.remove());
+  const items = itemsOf(el);
+  items.forEach(it => {
+    it.classList.add('ed-item');
+    if (items.length < 2) return;
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'ed-x ed-ui'; x.contentEditable = 'false';
+    x.textContent = '×'; x.setAttribute('aria-label', 'حذف هذا السطر');
+    x.addEventListener('click', e => { e.preventDefault(); e.stopPropagation();
+      if (!x.dataset.sure){ x.dataset.sure = '1'; x.textContent = 'تأكيد الحذف'; x.classList.add('sure'); setTimeout(() => { if (x.isConnected){ delete x.dataset.sure; x.textContent = '×'; x.classList.remove('sure'); } }, 3500); return; }
+      it.remove(); TXT.dirty = true; decorate(el); markDirty(); });
+    it.prepend(x);
+  });
+  if (items.length && !(el.nextElementSibling && el.nextElementSibling.classList.contains('ed-add'))){
+    const a = document.createElement('button'); a.type = 'button'; a.className = 'ed-add ed-ui';
+    a.textContent = el.matches('.cards') ? '+ إضافة بطاقة' : el.matches('.panel') ? '+ إضافة فقرة' : '+ إضافة سطر';
+    a.addEventListener('click', () => {
+      const its = itemsOf(el); let last = its[its.length - 1];
+      if (el.matches('.panel')){ const plain = its.filter(p => !p.classList.contains('sign') && !p.classList.contains('lead')); last = plain[plain.length - 1] || its[0]; }
+      const n = last.cloneNode(true); n.querySelectorAll('.ed-ui').forEach(x => x.remove());
+      const heads = n.querySelectorAll('b,h3');
+      if (heads.length){ heads.forEach(hh => hh.textContent = 'عنوان'); [...n.childNodes].filter(c => c.nodeType === 3).forEach(c => c.remove()); n.querySelectorAll('p').forEach(pp => pp.textContent = 'اكتب هنا…'); if (!n.querySelector('p')) n.append('اكتب هنا…'); }
+      else n.textContent = 'اكتب هنا…';
+      n.classList.remove('sign');
+      last.after(n); TXT.dirty = true; decorate(el); markDirty();
+      const r = document.createRange(); r.selectNodeContents(n.querySelector('b,h3') || n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); el.focus();
+    });
+    el.after(a);
+  }
+}
+const edBar = document.getElementById('edBar'), edSave = document.getElementById('edSave');
+function markDirty(){ edSave.textContent = TXT.dirty ? 'حفظ النصوص' : 'لا توجد تغييرات'; edSave.disabled = !TXT.dirty; }
+function textEdit(on){
+  document.body.classList.toggle('ed-on', on);
+  edBar.hidden = !on;
+  document.querySelectorAll('[data-e]').forEach(el => {
+    if (on){ el.contentEditable = 'true'; el.spellcheck = false; decorate(el); }
+    else { el.removeAttribute('contenteditable'); el.querySelectorAll('.ed-ui').forEach(x => x.remove()); el.querySelectorAll('.ed-item').forEach(x => x.classList.remove('ed-item')); }
+  });
+  document.querySelectorAll('.ed-add').forEach(x => { if (!on) x.remove(); });
+  markDirty();
+}
+document.addEventListener('input', e => { if (EDIT && e.target.closest && e.target.closest('[data-e]')){ TXT.dirty = true; markDirty(); } });
+// لصق نص عادي فقط
+document.addEventListener('paste', e => { if (!EDIT || !e.target.closest || !e.target.closest('[data-e]')) return;
+  e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
+const CONTENT_PATH = 'hakim-magazine/content.json';
+const u8b64 = s => { const b = enc.encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
+async function saveTexts(){
+  if (TXT.saving) return false; TXT.saving = true; edSave.disabled = true; edSave.textContent = 'جارٍ الحفظ…';
+  const map = collectTexts();
+  try{
+    if (ON_GH){
+      const g = await fetch(ghUrl(CONTENT_PATH) + '?ref=' + GH.branch, { headers: ghHead(), cache: 'no-store' });
+      const sha = g.ok ? (await g.json()).sha : undefined;
+      const r = await fetch(ghUrl(CONTENT_PATH), { method: 'PUT', headers: ghHead(true),
+        body: JSON.stringify({ message: 'تعديل نصوص المجلة', content: u8b64(JSON.stringify(map, null, 1)), branch: GH.branch, sha }) });
+      if (!r.ok) throw r.status;
+    } else {
+      if (!DB) throw 0;
+      await DB.doc('content/main').set({ texts: JSON.stringify(map), t: Date.now() });
+    }
+    TXT.dirty = false; note('حُفظت النصوص.' + (ON_GH ? ' تظهر للزوار خلال دقيقة أو دقيقتين.' : ''));
+    buildIdx(); return true;
+  }catch(_){ note('تعذّر حفظ النصوص، تأكد من الاتصال وحاول مرة أخرى.'); return false; }
+  finally{ TXT.saving = false; markDirty(); }
+}
+edSave.addEventListener('click', saveTexts);
+window.addEventListener('beforeunload', e => { if (EDIT && TXT.dirty){ e.preventDefault(); e.returnValue = ''; } });
+// تحميل النصوص المحفوظة
+(async () => {
+  try{
+    if (ON_GH){
+      let r = LS.get('hk-gh-token') ? await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${CONTENT_PATH}?ref=${GH.branch}`, { cache: 'no-store', headers: Object.assign(ghHead(), { Accept: 'application/vnd.github.raw+json' }) }) : null;
+      if (!r || !r.ok) r = await fetch('content.json', { cache: 'no-store' });
+      if (r.ok) applyTexts(await r.json());
+    } else if (window.claude && window.claude.use){
+      const db = await window.claude.use('db'); if (!db) return;
+      const s = await db.doc('content/main').get();
+      const d = s && (typeof s.data === 'function' ? s.data() : s);
+      if (d && typeof d.texts === 'string') applyTexts(JSON.parse(d.texts));
+    }
+  }catch(_){}
+})();
 }
 </script>
 </body>
