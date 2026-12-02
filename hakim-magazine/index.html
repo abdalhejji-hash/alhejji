@@ -99,6 +99,18 @@ h1,h2,h3,h4,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
 .add:focus-within{outline:3px solid var(--violet);outline-offset:2px}
 .toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;margin:0 auto;max-width:520px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
+.adm-fab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:none;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.adm-fab svg{width:24px;height:24px;fill:currentColor}
+.adm-fab.on{background:var(--good)}
+.adm-fab[hidden],.adm[hidden],.adm-box label[hidden]{display:none}
+.adm{position:fixed;inset:0;z-index:55;background:rgba(15,10,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.adm-box{width:100%;max-width:460px;background:var(--surface);color:var(--ink);border-radius:18px;padding:20px;display:grid;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.adm-box h2{margin:0;font-size:1.15rem}
+.adm-box p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+.adm-box label{display:grid;gap:6px;font-size:.92rem}
+.adm-box input{font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr}
+.adm-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(15,10,30,.92);display:flex;align-items:center;justify-content:center;padding:56px 12px}
 .lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lb button{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:1.6rem;cursor:pointer}
@@ -348,6 +360,21 @@ footer{text-align:center;color:var(--muted);font-size:.92rem}
 </div>
 
 <p class="toast" id="toast" role="status" hidden></p>
+<button type="button" class="adm-fab" id="admFab" aria-label="أدوات الموجه" title="أدوات الموجه" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
+  <div class="adm-box">
+    <h2 id="admT">أدوات الموجه الطلابي</h2>
+    <p id="admMsg"></p>
+    <label id="admTokWrap" hidden>مفتاح GitHub
+      <input id="admTok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    </label>
+    <div class="adm-row">
+      <button type="button" class="btn" id="admGo"></button>
+      <button type="button" class="btn ghost" id="admClose">إغلاق</button>
+    </div>
+    <button type="button" class="btn ghost" id="admForget">إخفاء الأيقونة من هذا الجهاز</button>
+  </div>
+</div>
 <div class="lb" id="lb" hidden><button type="button" id="lbx" aria-label="إغلاق">×</button><img id="lbi" alt=""></div>
 
 <script>
@@ -355,6 +382,8 @@ footer{text-align:center;color:var(--muted);font-size:.92rem}
 /* الصور: تُرفع من الصفحة وتُحفظ في مخزن المجلة، ويراها كل من يفتح الرابط */
 const PHOTOS = {};          // مفتاح المعرض -> [{doc, id, type}]
 let ASSETS = null, DB = null, busy = {};
+const ON_GH = /github\.io$/.test(location.hostname);
+let EDIT = false;            // وضع التعديل يظهر فقط بعد فتحه من أيقونة الموجه
 
 const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v8.6l4-4 3 3 2.5-2.5L19 16.6V7H5zm11 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>';
 const ph = (n) => Array.from({length:n}, (_, i) => `<div class="ph"><div>${icon}مكان صورة ${n>1?(i+1).toLocaleString('ar-EG'):''}</div></div>`).join('');
@@ -375,14 +404,14 @@ function fillGal(el){
       const im = document.createElement('img'); im.alt = 'صورة ' + AR(i+1); im.loading = 'lazy'; im.src = src;
       b.appendChild(im); b.addEventListener('click', () => openLb(src)); box.appendChild(b);
     }
-    if (ASSETS && DB){
+    if (EDIT && it.del !== false){
       const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'حذف';
       d.addEventListener('click', () => askDelete(d, it)); box.appendChild(d);
     }
     el.appendChild(box);
   });
-  if (!items.length && !(ASSETS && DB)) el.insertAdjacentHTML('beforeend', ph(+el.dataset.n || 3));
-  if (ASSETS && DB){
+  if (!items.length && !EDIT) el.insertAdjacentHTML('beforeend', ph(+el.dataset.n || 3));
+  if (EDIT){
     const lab = document.createElement('label'); lab.className = 'add';
     lab.innerHTML = icon + '<span>' + (busy[key] || 'إضافة صور') + '</span>';
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,video/*'; inp.multiple = true; inp.hidden = true;
@@ -417,18 +446,22 @@ async function upload(key, files){
     busy[key] = `جارٍ الرفع ${AR(done+1)} من ${AR(files.length)}…`; renderAll();
     try{
       const blob = await shrink(f);
-      const up = await ASSETS.upload(blob);
-      await DB.collection('photos').add({ g: key, id: up.id, type: up.contentType || blob.type || f.type, t: Date.now() });
+      if (ON_GH) await ghUpload(key, blob, f);
+      else {
+        const up = await ASSETS.upload(blob);
+        await DB.collection('photos').add({ g: key, id: up.id, type: up.contentType || blob.type || f.type, t: Date.now() });
+      }
     }catch(e){ failed++; }
     done++;
   }
   delete busy[key]; renderAll();
-  note(failed ? `تعذّر رفع ${AR(failed)} من ${AR(files.length)}. تأكد أن حجم الملف أقل من ٢٠ ميجابايت وحاول مرة أخرى.` : `تمت إضافة ${AR(files.length)} ${files.length>1?'ملفات':'ملف'}.`);
+  note(failed ? `تعذّر رفع ${AR(failed)} من ${AR(files.length)}. تأكد أن حجم الملف أقل من ٢٠ ميجابايت وحاول مرة أخرى.` : `تمت إضافة ${AR(files.length)} ${files.length>1?'ملفات':'ملف'}.` + (ON_GH ? ' تظهر للزوار خلال دقيقة أو دقيقتين.' : ''));
 }
 
 function askDelete(btn, it){
   if (btn.dataset.sure){
     btn.disabled = true;
+    if (ON_GH){ ghDelete(it).catch(() => { note('تعذّر الحذف، حاول مرة أخرى.'); btn.disabled = false; }); return; }
     DB.doc('photos/' + it.doc).delete()
       .then(() => ASSETS.delete(it.id).catch(()=>{}))
       .catch(() => { note('تعذّر الحذف، حاول مرة أخرى.'); btn.disabled = false; });
@@ -446,11 +479,13 @@ function note(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(
 const GH = { owner: 'abdalhejji-hash', repo: 'alhejji', branch: 'main', dir: 'hakim-magazine/images/' };
 async function loadGitHub(){
   try{
-    const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/git/trees/${GH.branch}?recursive=1`);
+    const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/git/trees/${GH.branch}?recursive=1`, { headers: ghHead(), cache: 'no-store' });
     if (!r.ok) throw 0;
     const j = await r.json();
+    for (const k in PHOTOS) delete PHOTOS[k];
+    const sha = {};
     (j.tree || []).filter(t => t.type === 'blob' && t.path.startsWith(GH.dir))
-      .map(t => t.path.slice(GH.dir.length)).sort()
+      .map(t => (sha[t.path] = t.sha, t.path.slice(GH.dir.length))).sort()
       .forEach(rel => {
         const i = rel.indexOf('/'); if (i < 1) return;
         const key = rel.slice(0, i), name = rel.slice(i + 1);
@@ -458,14 +493,86 @@ async function loadGitHub(){
         const type = ['mp4','webm','mov','m4v'].includes(ext) ? 'video/' + ext
                    : ['jpg','jpeg','png','webp','gif','avif'].includes(ext) ? 'image/' + ext : '';
         if (!type) return;
-        (PHOTOS[key] = PHOTOS[key] || []).push({ src: 'images/' + key + '/' + name.split('/').map(encodeURIComponent).join('/'), type });
+        (PHOTOS[key] = PHOTOS[key] || []).push({ src: 'images/' + key + '/' + name.split('/').map(encodeURIComponent).join('/'), type, path: GH.dir + rel, sha: sha[GH.dir + rel] });
       });
     renderAll();
   }catch(_){ /* تبقى أماكن الصور فارغة */ }
 }
 
+/* الكتابة في GitHub (للموجه فقط، بمفتاح محفوظ على جهازه) */
+const LS = { get(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } },
+             set(k,v){ try{ localStorage.setItem(k,v); }catch(_){} },
+             del(k){ try{ localStorage.removeItem(k); }catch(_){} } };
+const ghHead = (json) => { const h = { Accept: 'application/vnd.github+json' }; const t = LS.get('hk-gh-token'); if (t) h.Authorization = 'Bearer ' + t; if (json) h['Content-Type'] = 'application/json'; return h; };
+const ghUrl = (path) => `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+const b64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+async function ghUpload(key, blob, f){
+  const t = blob.type || f.type || '';
+  const ext = t === 'image/jpeg' ? 'jpg' : (t.split('/')[1] || (f.name.split('.').pop() || 'bin')).replace('quicktime','mov').toLowerCase();
+  const path = GH.dir + key + '/' + Date.now() + '.' + ext;
+  const r = await fetch(ghUrl(path), { method: 'PUT', headers: ghHead(true),
+    body: JSON.stringify({ message: 'إضافة صورة: ' + key, content: await b64(blob), branch: GH.branch }) });
+  if (!r.ok) throw r.status;
+  const j = await r.json();
+  (PHOTOS[key] = PHOTOS[key] || []).push({ src: URL.createObjectURL(blob), type: t.startsWith('video/') ? t : 'image/' + ext, path, sha: j.content && j.content.sha });
+}
+async function ghDelete(it){
+  const r = await fetch(ghUrl(it.path), { method: 'DELETE', headers: ghHead(true),
+    body: JSON.stringify({ message: 'حذف صورة', sha: it.sha, branch: GH.branch }) });
+  if (!r.ok) throw r.status;
+  for (const k in PHOTOS) PHOTOS[k] = PHOTOS[k].filter(x => x !== it);
+  renderAll(); note('تم الحذف. يختفي عند الزوار خلال دقيقة أو دقيقتين.');
+}
+
+/* أيقونة الموجه: لا تظهر للزوار. تُفتح أول مرة بإضافة ‎#admin‎ لآخر الرابط أو بالضغط ٥ مرات على تذييل الصفحة */
+const fab = document.getElementById('admFab'), adm = document.getElementById('adm');
+const admMsg = document.getElementById('admMsg'), admGo = document.getElementById('admGo');
+const admTok = document.getElementById('admTok'), admTokWrap = document.getElementById('admTokWrap');
+function showFab(){ LS.set('hk-admin', '1'); fab.hidden = false; }
+function setEdit(on){ EDIT = on; fab.classList.toggle('on', on); fab.setAttribute('aria-label', on ? 'أدوات الموجه (وضع التعديل مفعّل)' : 'أدوات الموجه'); renderAll(); }
+function openAdm(){
+  const needTok = ON_GH && !LS.get('hk-gh-token');
+  admTokWrap.hidden = !needTok; admTok.value = '';
+  if (EDIT){ admMsg.textContent = 'وضع التعديل مفعّل: تظهر لك أزرار الإضافة والحذف تحت كل قسم، ولا يراها الزوار.'; admGo.textContent = 'إنهاء التعديل'; }
+  else if (needTok){ admMsg.textContent = 'أدخل مفتاح GitHub مرة واحدة على هذا الجهاز، فتُحفظ الصور مباشرة في مستودع المجلة.'; admGo.textContent = 'حفظ المفتاح وبدء التعديل'; }
+  else if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'التعديل متاح لصاحب المجلة فقط.'; admGo.textContent = 'بدء التعديل'; }
+  else { admMsg.textContent = 'ابدأ وضع التعديل لإضافة الصور وحذفها. لا يرى الزوار هذه الأدوات.'; admGo.textContent = 'بدء التعديل'; }
+  adm.hidden = false; (needTok ? admTok : admGo).focus();
+}
+const closeAdm = () => { adm.hidden = true; fab.focus(); };
+fab.addEventListener('click', openAdm);
+document.getElementById('admClose').addEventListener('click', closeAdm);
+adm.addEventListener('click', e => { if (e.target === adm) closeAdm(); });
+adm.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdm(); });
+admGo.addEventListener('click', async () => {
+  if (EDIT){ setEdit(false); closeAdm(); return; }
+  if (ON_GH && !LS.get('hk-gh-token')){
+    const t = admTok.value.trim();
+    if (!t){ admMsg.textContent = 'اكتب المفتاح أولًا.'; admTok.focus(); return; }
+    admGo.disabled = true; admMsg.textContent = 'جارٍ التحقق من المفتاح…';
+    try{
+      const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t } });
+      const j = r.ok ? await r.json() : null;
+      if (!j || !(j.permissions && j.permissions.push)) throw 0;
+      LS.set('hk-gh-token', t);
+    }catch(_){ admGo.disabled = false; admMsg.textContent = 'المفتاح غير صحيح أو لا يملك صلاحية الكتابة على مستودع alhejji. أنشئ مفتاحًا جديدًا وحاول مرة أخرى.'; return; }
+    admGo.disabled = false; loadGitHub();
+  }
+  if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'لا تملك صلاحية التعديل في هذه النسخة.'; return; }
+  setEdit(true); closeAdm(); note('وضع التعديل مفعّل. الأزرار تظهر لك فقط.');
+});
+document.getElementById('admForget').addEventListener('click', () => {
+  LS.del('hk-admin'); LS.del('hk-gh-token'); setEdit(false); adm.hidden = true; fab.hidden = true;
+  note('أُخفيت الأيقونة وحُذف المفتاح من هذا الجهاز.');
+});
+if (LS.get('hk-admin') === '1' || /^#(admin|الموجه)$/.test(decodeURIComponent(location.hash))) showFab();
+window.addEventListener('hashchange', () => { if (/^#(admin|الموجه)$/.test(decodeURIComponent(location.hash))) showFab(); });
+{ let taps = 0, tt; const ft = document.querySelector('footer');
+  if (ft) ft.addEventListener('click', () => { taps++; clearTimeout(tt); tt = setTimeout(() => taps = 0, 2500);
+    if (taps >= 5){ taps = 0; showFab(); openAdm(); } }); }
+
 async function startPhotos(){
-  if (/github\.io$/.test(location.hostname)) return loadGitHub();
+  if (ON_GH) return loadGitHub();
   if (!window.claude || !window.claude.use) return;
   try{ DB = await window.claude.use('db'); }catch(_){ DB = null; }
   if (!DB) return;
