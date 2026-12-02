@@ -365,14 +365,20 @@ footer{text-align:center;color:var(--muted);font-size:.92rem}
   <div class="adm-box">
     <h2 id="admT">أدوات الموجه الطلابي</h2>
     <p id="admMsg"></p>
-    <label id="admTokWrap" hidden>مفتاح GitHub
+    <label id="admTokWrap" hidden>مفتاح GitHub (مرة واحدة فقط)
       <input id="admTok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    </label>
+    <label id="admPwWrap" hidden><span id="admPwL">كلمة السر</span>
+      <input id="admPw" type="password" autocomplete="current-password" style="direction:rtl">
+    </label>
+    <label id="admPw2Wrap" hidden>أعد كتابة كلمة السر
+      <input id="admPw2" type="password" autocomplete="new-password" style="direction:rtl">
     </label>
     <div class="adm-row">
       <button type="button" class="btn" id="admGo"></button>
       <button type="button" class="btn ghost" id="admClose">إغلاق</button>
     </div>
-    <button type="button" class="btn ghost" id="admForget">إخفاء الأيقونة من هذا الجهاز</button>
+    <button type="button" class="btn ghost" id="admForget">تسجيل الخروج وإخفاء الأيقونة</button>
   </div>
 </div>
 <div class="lb" id="lb" hidden><button type="button" id="lbx" aria-label="إغلاق">×</button><img id="lbi" alt=""></div>
@@ -530,14 +536,42 @@ const admMsg = document.getElementById('admMsg'), admGo = document.getElementByI
 const admTok = document.getElementById('admTok'), admTokWrap = document.getElementById('admTokWrap');
 function showFab(){ LS.set('hk-admin', '1'); fab.hidden = false; }
 function setEdit(on){ EDIT = on; fab.classList.toggle('on', on); fab.setAttribute('aria-label', on ? 'أدوات الموجه (وضع التعديل مفعّل)' : 'أدوات الموجه'); renderAll(); }
-function openAdm(){
-  const needTok = ON_GH && !LS.get('hk-gh-token');
-  admTokWrap.hidden = !needTok; admTok.value = '';
-  if (EDIT){ admMsg.textContent = 'وضع التعديل مفعّل: تظهر لك أزرار الإضافة والحذف تحت كل قسم، ولا يراها الزوار.'; admGo.textContent = 'إنهاء التعديل'; }
-  else if (needTok){ admMsg.textContent = 'أدخل مفتاح GitHub مرة واحدة على هذا الجهاز، فتُحفظ الصور مباشرة في مستودع المجلة.'; admGo.textContent = 'حفظ المفتاح وبدء التعديل'; }
-  else if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'التعديل متاح لصاحب المجلة فقط.'; admGo.textContent = 'بدء التعديل'; }
-  else { admMsg.textContent = 'ابدأ وضع التعديل لإضافة الصور وحذفها. لا يرى الزوار هذه الأدوات.'; admGo.textContent = 'بدء التعديل'; }
-  adm.hidden = false; (needTok ? admTok : admGo).focus();
+/* كلمة السر: مفتاح GitHub محفوظ في lock.json مشفّرًا بكلمة السر، فلا يُفتح إلا بها */
+const $ = id => document.getElementById(id);
+const admPw = $('admPw'), admPw2 = $('admPw2');
+let LOCK;   // undefined = لم يُحمَّل، null = لا توجد كلمة سر بعد
+const LOCK_PATH = 'hakim-magazine/lock.json';
+const enc = new TextEncoder(), dec = new TextDecoder();
+const toB = a => btoa(String.fromCharCode(...new Uint8Array(a)));
+const fromB = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function pwKey(pw, salt){
+  const base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt','decrypt']);
+}
+async function loadLock(){
+  try{
+    const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${LOCK_PATH}?ref=${GH.branch}`, { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } });
+    LOCK = r.status === 404 ? null : r.ok ? await r.json() : undefined;
+  }catch(_){ LOCK = undefined; }
+}
+async function checkToken(t){
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t } });
+  const j = r.ok ? await r.json() : null;
+  return !!(j && j.permissions && j.permissions.push);
+}
+function showFields(tok, pw, pw2){ admTokWrap.hidden = !tok; $('admPwWrap').hidden = !pw; $('admPw2Wrap').hidden = !pw2; admTok.value = admPw.value = admPw2.value = ''; }
+async function openAdm(){
+  adm.hidden = false; showFields(false, false, false);
+  const loggedIn = !ON_GH || LS.get('hk-gh-token');
+  if (EDIT){ admMsg.textContent = 'وضع التعديل مفعّل: تظهر لك أزرار الإضافة والحذف تحت كل قسم، ولا يراها الزوار.'; admGo.textContent = 'إنهاء التعديل'; return admGo.focus(); }
+  if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'التعديل متاح لصاحب المجلة فقط.'; admGo.textContent = 'بدء التعديل'; return admGo.focus(); }
+  if (loggedIn){ admMsg.textContent = 'ابدأ وضع التعديل لإضافة الصور وحذفها. لا يرى الزوار هذه الأدوات.'; admGo.textContent = 'بدء التعديل'; return admGo.focus(); }
+  admMsg.textContent = 'جارٍ التحميل…'; admGo.disabled = true;
+  if (LOCK === undefined) await loadLock();
+  admGo.disabled = false;
+  if (LOCK){ showFields(false, true, false); $('admPwL').textContent = 'كلمة السر'; admMsg.textContent = 'اكتب كلمة سر الموجه للدخول.'; admGo.textContent = 'دخول'; admPw.focus(); }
+  else if (LOCK === null){ showFields(true, true, true); $('admPwL').textContent = 'اختر كلمة سر للموجه'; admMsg.textContent = 'إعداد أول مرة: الصق مفتاح GitHub واختر كلمة سر. بعدها يدخل الموجه بكلمة السر فقط من أي جهاز.'; admGo.textContent = 'حفظ وبدء التعديل'; admTok.focus(); }
+  else { admMsg.textContent = 'تعذّر الاتصال بـ GitHub الآن، حاول بعد قليل.'; admGo.textContent = 'إعادة المحاولة'; }
 }
 const closeAdm = () => { adm.hidden = true; fab.focus(); };
 fab.addEventListener('click', openAdm);
@@ -547,23 +581,42 @@ adm.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdm(); });
 admGo.addEventListener('click', async () => {
   if (EDIT){ setEdit(false); closeAdm(); return; }
   if (ON_GH && !LS.get('hk-gh-token')){
-    const t = admTok.value.trim();
-    if (!t){ admMsg.textContent = 'اكتب المفتاح أولًا.'; admTok.focus(); return; }
-    admGo.disabled = true; admMsg.textContent = 'جارٍ التحقق من المفتاح…';
+    if (!LOCK && LOCK !== null) return openAdm();
+    const pw = admPw.value;
+    if (!pw){ admMsg.textContent = 'اكتب كلمة السر.'; admPw.focus(); return; }
+    admGo.disabled = true;
     try{
-      const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t } });
-      const j = r.ok ? await r.json() : null;
-      if (!j || !(j.permissions && j.permissions.push)) throw 0;
-      LS.set('hk-gh-token', t);
-    }catch(_){ admGo.disabled = false; admMsg.textContent = 'المفتاح غير صحيح أو لا يملك صلاحية الكتابة على مستودع alhejji. أنشئ مفتاحًا جديدًا وحاول مرة أخرى.'; return; }
-    admGo.disabled = false; loadGitHub();
+      if (LOCK){
+        admMsg.textContent = 'جارٍ التحقق…';
+        let t;
+        try{ const k = await pwKey(pw, fromB(LOCK.salt));
+             t = dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB(LOCK.iv) }, k, fromB(LOCK.data))); }
+        catch(_){ admMsg.textContent = 'كلمة السر غير صحيحة.'; admPw.select(); return; }
+        LS.set('hk-gh-token', t);
+      } else {
+        const t = admTok.value.trim();
+        if (!t){ admMsg.textContent = 'الصق مفتاح GitHub أولًا.'; admTok.focus(); return; }
+        if (pw.length < 8){ admMsg.textContent = 'اجعل كلمة السر ٨ أحرف أو أكثر.'; admPw.focus(); return; }
+        if (pw !== admPw2.value){ admMsg.textContent = 'كلمتا السر غير متطابقتين.'; admPw2.focus(); return; }
+        admMsg.textContent = 'جارٍ التحقق من المفتاح…';
+        if (!(await checkToken(t))){ admMsg.textContent = 'المفتاح غير صحيح أو لا يملك صلاحية الكتابة على مستودع alhejji.'; return; }
+        const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await pwKey(pw, salt), enc.encode(t));
+        const lock = { salt: toB(salt), iv: toB(iv), data: toB(data) };
+        const r = await fetch(ghUrl(LOCK_PATH), { method: 'PUT', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'حفظ كلمة سر الموجه', content: btoa(JSON.stringify(lock)), branch: GH.branch }) });
+        if (!r.ok){ admMsg.textContent = 'تعذّر حفظ كلمة السر، حاول مرة أخرى.'; return; }
+        LOCK = lock; LS.set('hk-gh-token', t);
+      }
+    } finally { admGo.disabled = false; }
+    loadGitHub();
   }
   if (!ON_GH && !(ASSETS && DB)){ admMsg.textContent = 'لا تملك صلاحية التعديل في هذه النسخة.'; return; }
   setEdit(true); closeAdm(); note('وضع التعديل مفعّل. الأزرار تظهر لك فقط.');
 });
 document.getElementById('admForget').addEventListener('click', () => {
   LS.del('hk-admin'); LS.del('hk-gh-token'); setEdit(false); adm.hidden = true; fab.hidden = true;
-  note('أُخفيت الأيقونة وحُذف المفتاح من هذا الجهاز.');
+  note('تم تسجيل الخروج وإخفاء الأيقونة من هذا الجهاز.');
 });
 if (LS.get('hk-admin') === '1' || /^#(admin|الموجه)$/.test(decodeURIComponent(location.hash))) showFab();
 window.addEventListener('hashchange', () => { if (/^#(admin|الموجه)$/.test(decodeURIComponent(location.hash))) showFab(); });
