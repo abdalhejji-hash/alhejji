@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يامال العز</title>
+<meta name="description" content="موقع حملة «يامال العز» في مدرسة حكيم بن حزام الابتدائية وملحقتها الطريبيل المتوسطة: رسالة إلى بطل، أدعية للمرابطين، واجبنا تجاههم، وبرنامج الحملة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F7F3,#0B211D);--card:light-dark(#FFFFFF,#12302A);--ink:light-dark(#12302B,#E8F1EC);--soft:light-dark(#4F625D,#A9C2BA);--deep:#15463F;--deeper:#0E342E;--accent:#1FA351;--accent-ink:light-dark(#12813F,#6BE095);--line:light-dark(#D6E3DD,#24463F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0}
+h2{font-size:clamp(28px,4vw,44px)}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 26px;border-radius:999px;border:0;background:var(--accent);color:#06231A;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sec{padding:84px 0}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:36px;max-width:760px}
+.kicker{color:var(--accent-ink);font-weight:700;font-size:16px}
+.lead{color:var(--soft);font-size:18px}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--deeper);color:#F3F6F2}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.nav img{height:36px;width:auto}
+.nav nav{display:flex;gap:6px;overflow-x:auto;margin-inline-start:auto;scrollbar-width:none}
+.nav nav a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:#CFE3DB}
+.nav nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <img src="img/logo-white.png" alt="برنامج اعتزاز">
+    <nav aria-label="أقسام الموقع">
+      <a href="#home">الرئيسية</a><a href="#heroes">أبطالنا</a><a href="#write">رسالة إلى بطل</a><a href="#dua">الدعاء</a><a href="#duty">واجبنا</a><a href="#plan">برنامج الحملة</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#F3F6F2;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(to left,#15463F 38%,rgba(21,70,63,.55) 70%,rgba(21,70,63,.1))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-block:72px 80px;min-height:620px;align-items:center}
+.hero .copy{display:flex;flex-direction:column;gap:22px}
+.hero .wm{width:min(460px,90%);height:auto}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.2}
+.hero .lead{color:#CFE3DB;max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ghost{color:#F3F6F2}
+.count{align-self:end;justify-self:start;background:rgba(9,36,31,.78);border:1px solid rgba(107,224,149,.35);border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:14px;backdrop-filter:blur(6px)}
+.count .t{font-size:15px;color:#A9C7BF}
+.count .d{font-size:22px;font-weight:700}
+.count .row{display:flex;gap:12px}
+.count .u{min-width:78px;text-align:center;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 6px}
+.count .u b{display:block;font-size:36px;line-height:1.1;color:#6BE095;font-variant-numeric:tabular-nums}
+.count .u span{font-size:13px;color:#A9C7BF}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:48px}.hero .veil{background:linear-gradient(to top,#15463F 45%,rgba(21,70,63,.6))}.count{justify-self:stretch}}
+</style>
+<section class="hero" id="home">
+  <img class="bgimg" src="img/hero_salute.jpg" alt="">
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="copy">
+      <img class="wm" src="img/wordmark-white.png" alt="يامال العز">
+      <h1>نقولها بفخر.. وأبطالنا يعيشونها كل يوم</h1>
+      <p class="lead">من مدرسة حكيم بن حزام الابتدائية وملحقتها الطريبيل المتوسطة، نكتب لجنودنا المرابطين كلمات شكر واعتزاز ودعاء، ونحتفي بهم في يوم خاص.</p>
+      <div class="ctas"><a class="btn" href="#write">اكتب رسالتك لبطل</a><a class="btn ghost" href="#dua">ادعُ لأبطالنا</a></div>
+    </div>
+    <div class="count" aria-live="polite">
+      <p class="t">يوم الاعتزاز بالجندي</p>
+      <p class="d">الاثنين 1448/7/12هـ</p>
+      <div class="row" id="cd">
+        <div class="u"><b id="cdD">–</b><span>يوم</span></div>
+        <div class="u"><b id="cdH">–</b><span>ساعة</span></div>
+        <div class="u"><b id="cdM">–</b><span>دقيقة</span></div>
+      </div>
+      <p class="t" id="cdNote">الموافق 21 ديسمبر 2026م</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.stats{background:var(--deeper);color:#F3F6F2}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-block:28px}
+.stats div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.stats b.w{font-size:clamp(18px,2.2vw,28px);line-height:1.4}
+.stats b{font-size:clamp(22px,3vw,40px);line-height:1.1;color:#6BE095;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:#A9C7BF}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+</style>
+<section class="stats" aria-label="الحملة بالأرقام">
+  <div class="wrap">
+    <div><b id="statAmen">0</b><span>تأمين منك على الدعاء</span></div>
+    <div><b id="statDays">–</b><span id="statDaysL">يومًا على يوم الاعتزاز</span></div>
+    <div><b class="w">البر · البحر · الجو</b><span>أبطال نكتب لهم</span></div>
+    <div><b class="w">#يامال_العز</b><span>وسم الحملة</span></div>
+  </div>
+</section>
+
+<style>
+.heroes .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hcard{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--deep);color:#F3F6F2}
+.hcard img{width:100%;height:100%;object-fit:cover}
+.hcard .cap{position:absolute;inset:auto 0 0 0;padding:70px 22px 22px;background:linear-gradient(to top,rgba(10,34,29,.95),rgba(10,34,29,0))}
+.hcard h3{font-size:26px}
+.hcard p{color:#CFE3DB;font-size:16px}
+@media(max-width:760px){.heroes .grid{grid-template-columns:1fr}.hcard{aspect-ratio:16/11}}
+</style>
+<section class="sec heroes" id="heroes">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">لمن نكتب ونرسم؟</p>
+      <h2>أبطالنا في البر والبحر والجو</h2>
+      <p class="lead">رسائلنا موجهة إلى منسوبي وزارة الدفاع المرابطين في الميادين، والمصابين في المستشفيات العسكرية، وأسر الشهداء.</p>
+    </div>
+    <div class="grid">
+      <article class="hcard"><img src="img/land.jpg" alt="جندي سعودي أمام منصات صواريخ في الصحراء"><div class="cap"><h3>القوات البرية</h3><p>المرابطون على الحدود وفي الميادين</p></div></article>
+      <article class="hcard"><img src="img/navy.jpg" alt="بحارة سعوديون في طابور أمام سفن حربية"><div class="cap"><h3>القوات البحرية</h3><p>حماة السواحل والمياه الإقليمية</p></div></article>
+      <article class="hcard"><img src="img/air.jpg" alt="طياران سعوديان أمام طائرة مقاتلة عند الغروب"><div class="cap"><h3>القوات الجوية</h3><p>حراس سماء الوطن</p></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.write{background:var(--card)}
+.write .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.form{display:flex;flex-direction:column;gap:16px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.form input,.form select,.form textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.form textarea{min-height:150px;resize:vertical;line-height:1.7}
+.form .hint{font-size:13px;color:var(--soft);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions .ghost{color:var(--accent-ink)}
+.status{font-size:15px;color:var(--accent-ink);min-height:1.5em}
+.paper{position:sticky;top:96px;background:#FBFBF8;color:#12302B;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(14,52,46,.18)}
+.paper .top{height:10px;background:#15463F;border-bottom:4px solid #1FA351}
+.paper .in{padding:26px 30px 0;display:flex;flex-direction:column;gap:14px}
+.paper .brand{display:flex;justify-content:space-between;align-items:center}
+.paper .brand img{height:34px;width:auto}
+.paper h3{text-align:center;font-size:28px;color:#15463F}
+.paper .to{font-weight:700;color:#15463F}
+.paper .body{min-height:190px;white-space:pre-wrap;line-height:2.1;background:repeating-linear-gradient(to bottom,transparent 0 33px,#C9D8D2 33px 34px);font-size:18px;overflow-wrap:anywhere}
+.paper .sig{color:#4F625D;font-size:15px;padding-bottom:16px}
+.paper .foot{display:flex;justify-content:space-between;background:#EEF2EF;padding:12px 30px;font-size:14px;color:#12813F}
+.preview-img{display:none;margin-top:12px;border-radius:14px;max-width:320px}
+@media(max-width:860px){.write .grid{grid-template-columns:1fr}.paper{position:static}}
+</style>
+<section class="sec write" id="write">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">المبادرة الثانية</p>
+      <h2>اكتب رسالتك إلى بطل</h2>
+      <p class="lead">اكتب بكلماتك أنت، وشاهد بطاقتك تتشكّل أمامك، ثم حمّلها صورة وشاركها مع رائد النشاط أو بوسم #يامال_العز.</p>
+    </div>
+    <div class="grid">
+      <form class="form" id="form" autocomplete="off">
+        <div class="two">
+          <label>اسمك الأول<input id="fName" maxlength="20" placeholder="مثال: عبدالله" required></label>
+          <label>صفك<select id="fGrade">
+            <option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option selected>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option><option>الأول المتوسط</option><option>الثاني المتوسط</option><option>الثالث المتوسط</option>
+          </select></label>
+        </div>
+        <label>إلى من تكتب؟<select id="fTo">
+          <option value="إلى بطل الوطن..">بطل مرابط في الميدان</option>
+          <option value="إلى أسرة البطل..">أسرة بطل من أبطالنا</option>
+          <option value="إلى بطلنا المصاب..">بطل في المستشفى العسكري</option>
+        </select></label>
+        <label>رسالتك<textarea id="fMsg" maxlength="280" placeholder="اكتب كلمات الشكر والدعاء بأسلوبك..." required></textarea><span class="hint"><span id="fLeft">280</span> حرفًا متبقيًا · لا تكتب اسم العائلة أو رقم الجوال</span></label>
+        <div>
+          <p class="hint" style="margin-bottom:8px">تحتاج فكرة؟ اضغط عبارة لتبدأ بها:</p>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="btnImg">حمّل بطاقتي صورة</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <img class="preview-img" id="previewImg" alt="بطاقتك كصورة">
+      </form>
+      <div class="paper" aria-label="معاينة البطاقة">
+        <div class="top"></div>
+        <div class="in">
+          <div class="brand"><img src="img/logo-color.png" alt="اعتزاز"><img src="img/wordmark-color.png" alt="يامال العز"></div>
+          <h3>رسالة إلى بطل</h3>
+          <p class="to" id="pTo">إلى بطل الوطن..</p>
+          <p class="body" id="pMsg">شكرًا لأنك تسهر لننام بأمان..</p>
+          <p class="sig" id="pSig">ابنك: ..... · الرابع الابتدائي · الأحساء</p>
+        </div>
+        <div class="foot"><span>#يامال_العز</span><span>@EatizazSA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wall{background:var(--deep);color:#F3F6F2}
+.wall .lead{color:#CFE3DB}
+.wall .kicker{color:#6BE095}
+.wall .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.wall .top .head{margin:0}
+.wall .num{font-size:15px;color:#A9C7BF}
+.wall .num b{font-size:40px;color:#6BE095;display:block;line-height:1.1}
+.notes{columns:3 300px;column-gap:18px}
+.note{break-inside:avoid;margin:0 0 18px;background:#FBFBF8;color:#12302B;border-radius:16px;padding:20px 22px;border-top:6px solid #1FA351}
+.note:nth-child(3n+2){border-top-color:#6BE095;background:#F3F8F4}
+.note:nth-child(3n){border-top-color:#15463F}
+.note .to{font-weight:700;color:#15463F;font-size:15px}
+.note .m{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85}
+.note .s{font-size:13px;color:#4F625D}
+.empty{background:rgba(255,255,255,.06);border:1.5px dashed rgba(207,227,219,.35);border-radius:18px;padding:36px;text-align:center;color:#CFE3DB}
+.more{margin-top:10px}
+</style>
+
+
+<style>
+.dua .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.dcard p{font-size:20px;line-height:1.9}
+.amen{display:flex;align-items:center;gap:12px}
+.amen .btn{min-height:44px;padding:8px 22px}
+.amen span{color:var(--soft);font-size:14px}
+.dua .total{margin-top:22px;color:var(--soft)}
+.dua .total b{color:var(--accent-ink);font-size:22px}
+@media(max-width:760px){.dua .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec dua" id="dua">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">دعاء للمرابطين</p>
+      <h2>ندعو لهم كما يحرسوننا</h2>
+      <p class="lead">اقرأ الدعاء واضغط «آمين».</p>
+    </div>
+    <div class="grid" id="duas"></div>
+    <p class="total">أمّنت على الدعاء: <b id="amenTotal">0</b> مرة</p>
+  </div>
+</section>
+
+<style>
+.duty{background:var(--card)}
+.duty .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dt{border-radius:18px;padding:24px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.dt .ic{width:46px;height:46px;border-radius:14px;background:var(--deep);display:grid;place-items:center}
+.dt .ic svg{width:24px;height:24px;stroke:#6BE095;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt h3{font-size:21px}
+.dt p{color:var(--soft);font-size:16px}
+@media(max-width:860px){.duty .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.duty .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec duty" id="duty">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">واجبنا تجاههم</p>
+      <h2>الوفاء أفعال لا أقوال</h2>
+      <p class="lead">ما الذي يستطيع كل طالب أن يقدّمه لأبطال الوطن وأسرهم؟</p>
+    </div>
+    <div class="grid" id="duties"></div>
+  </div>
+</section>
+
+<style>
+.plan .phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:56px}
+.ph{border-radius:20px;padding:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ph.on{background:var(--deep);color:#F3F6F2;border-color:var(--deep)}
+.ph .w{font-size:14px;font-weight:700;color:var(--accent-ink)}
+.ph.on .w{color:#6BE095}
+.ph h3{font-size:24px}
+.ph ul{margin:0;padding-inline-start:20px;color:var(--soft)}
+.ph.on ul{color:#CFE3DB}
+.sub{font-size:24px;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:56px;counter-reset:s}
+.st{position:relative;padding:22px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.st b{display:block;font-size:36px;line-height:1;color:var(--accent)}
+.st h4{margin:10px 0 6px;font-size:18px}
+.st p{font-size:15px;color:var(--soft)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:56px}
+.sg{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.sg .bar{background:var(--accent);color:#06231A;font-weight:700;padding:10px 20px;font-size:15px}
+.sg .c{padding:20px;display:flex;flex-direction:column;gap:6px}
+.sg h3{font-size:20px}
+.sg p{color:var(--soft);font-size:15px}
+.radio{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+.radio th{background:var(--deep);color:#F3F6F2;text-align:start;padding:14px 16px;font-size:15px}
+.radio td{padding:13px 16px;border-top:1px solid var(--line);font-size:15px}
+.radio tr.hl td{background:light-dark(#DDEFE3,#1A4A3C);font-weight:700}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.plan .phases,.stages{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--accent-ink)}}
+</style>
+<section class="sec plan" id="plan">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">برنامج الحملة</p>
+      <h2>ثلاثة أسابيع من الاعتزاز</h2>
+      <p class="lead">من الأحد 1448/7/4هـ إلى الخميس 1448/7/22هـ، وذروتها يوم الاعتزاز بالجندي.</p>
+    </div>
+    <div class="phases">
+      <div class="ph"><p class="w">الأسبوع 16 · 1448/7/4 – 7/8</p><h3>التهيئة والإطلاق</h3><ul><li>إذاعة الإطلاق وكلمة قائد المدرسة</li><li>جدار الشكر في ساحة المدرسة</li><li>توزيع بطاقات «رسالة إلى بطل»</li></ul></div>
+      <div class="ph on"><p class="w">الأسبوع 17 · الاثنين 1448/7/12</p><h3>يوم الاعتزاز بالجندي</h3><ul><li>اليوم الاحتفالي الموحّد للمرحلتين</li><li>حصة «أبطالنا» في الحصة الرابعة</li><li>استكمال لوحات المتوسطة الخميس 7/15</li></ul></div>
+      <div class="ph"><p class="w">الأسبوع 18 · 1448/7/18 – 7/22</p><h3>الختام</h3><ul><li>عرض مختارات الرسائل والرسومات</li><li>ركن الاعتزاز في معرض الأنشطة</li><li>تكريم المميزين وشهادات المشاركة</li></ul></div>
+    </div>
+
+    <h3 class="sub">برنامج يوم الاعتزاز بالجندي</h3>
+    <div class="steps">
+      <div class="st"><b>1</b><h4>الطابور الصباحي</h4><p>تحية العلم والشارة الخضراء وكلمة «يامال العز».</p></div>
+      <div class="st"><b>2</b><h4>الإذاعة</h4><p>فقرات يقدّمها طلاب المرحلتين عن أبطال الوطن.</p></div>
+      <div class="st"><b>3</b><h4>فيديو الحملة</h4><p>في الطابور أو على شاشات الفصول.</p></div>
+      <div class="st"><b>4</b><h4>حصة «أبطالنا»</h4><p>رسائل ورسومات في الحصة الرابعة.</p></div>
+      <div class="st"><b>5</b><h4>ركن الاعتزاز</h4><p>جدار الشكر ومعرض الأعمال طوال اليوم.</p></div>
+    </div>
+
+    <h3 class="sub">رسومات العز: موضوع لكل مرحلة</h3>
+    <div class="stages">
+      <div class="sg"><p class="bar">الأول – الثالث الابتدائي</p><div class="c"><h3>«علم بلادي» و«شكرًا يا بطل»</h3><p>رسم وتلوين حر على بطاقة الحملة.</p></div></div>
+      <div class="sg"><p class="bar">الرابع – السادس الابتدائي</p><div class="c"><h3>«حماة الوطن في البر والبحر والجو»</h3><p>مشاهد عن القطاعات العسكرية مع عبارة شكر.</p></div></div>
+      <div class="sg"><p class="bar">الأول – الثالث المتوسط</p><div class="c"><h3>«يامال العز»</h3><p>لوحات فنية وخط عربي وتصميم بمقاس A4.</p></div></div>
+    </div>
+
+    <h3 class="sub">الإذاعة المدرسية</h3>
+    <table class="radio stack">
+      <thead><tr><th>اليوم</th><th>الأسبوع 16</th><th>الأسبوع 17</th></tr></thead>
+      <tbody>
+        <tr><td>الأحد</td><td>«يامال العز»: الإطلاق</td><td>أبطال البر والبحر والجو</td></tr>
+        <tr class="hl"><td>الاثنين</td><td>حماة الحدود</td><td>إذاعة يوم الاعتزاز بالجندي</td></tr>
+        <tr><td>الثلاثاء</td><td>أسر الأبطال.. شركاء العز</td><td>الوفاء لمن يحمي الوطن</td></tr>
+        <tr><td>الأربعاء</td><td>بالعربية نكتب لأبطالنا</td><td>شكرًا يا أبطال الوطن</td></tr>
+        <tr><td>الخميس</td><td>التوجيه الطلابي</td><td>التوجيه الطلابي</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.foot{position:relative;color:#F3F6F2;background:var(--deeper);overflow:hidden}
+.foot .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+.foot .wrap{position:relative;padding-block:72px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.foot .wm{width:min(380px,80%);height:auto}
+.foot h2{font-size:clamp(24px,3vw,34px)}
+.foot .meta{color:#CFE3DB;font-size:16px}
+.foot .links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;color:#6BE095;font-weight:700}
+</style>
+<footer class="foot">
+  <img class="bgimg" src="img/silhouettes.jpg" alt="">
+  <div class="wrap">
+    <img class="wm" src="img/wordmark-white.png" alt="يامال العز">
+    <h2>شكرًا لكم.. مشاركتكم تصنع جيلًا يعتز بأبطاله</h2>
+    <p class="meta">مدرسة حكيم بن حزام الابتدائية وملحقتها الطريبيل المتوسطة · الإدارة العامة للتعليم بمحافظة الأحساء</p>
+    <p class="meta">إعداد: رائد النشاط عبدالله الحجي</p>
+    <p class="links"><span>#يامال_العز</span><span>@EatizazSA</span><a href="https://eatizaz.mod.gov.sa">eatizaz.mod.gov.sa</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+
+/* ---------- countdown ---------- */
+const target = new Date(2026, 11, 21, 7, 0, 0);
+function tick() {
+  let ms = target - new Date();
+  if (ms <= 0) {
+    $('cd').hidden = true;
+    $('statDays').textContent = '✓'; $('statDaysL').textContent = 'تم يوم الاعتزاز';
+    $('cdNote').textContent = new Date() < new Date(2026, 11, 22) ? 'اليوم يومهم.. يامال العز' : 'شكرًا لكل من شارك في يوم الاعتزاز';
+    return;
+  }
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4);
+  $('cdD').textContent = d; $('cdH').textContent = h; $('cdM').textContent = m;
+  $('statDays').textContent = d;
+}
+tick(); setInterval(tick, 30000);
+
+/* ---------- static lists ---------- */
+const SUG = ['شكرًا لأنك تسهر لننام بأمان', 'أدعو الله أن يحفظك ويردك إلى أهلك سالمًا', 'أنت بطلي وفخر وطني', 'بفضل الله ثم بكم نعيش آمنين', 'صبركم جزء من حماية الوطن', 'سأجتهد في دراستي لأكون مثلكم في خدمة وطني'];
+$('chips').innerHTML = SUG.map((s, i) => `<button type="button" class="chip" data-i="${i}">${s}</button>`).join('');
+
+const DUAS = [
+  'اللهم احفظ جنودنا المرابطين على الحدود، وثبّت أقدامهم، وردّهم إلى أهلهم سالمين غانمين.',
+  'اللهم اشفِ جرحانا شفاءً لا يغادر سقمًا، وارحم شهداءنا، واخلف أهلهم بخير.',
+  'اللهم احفظ بلادنا وولاة أمرنا، وأدم علينا نعمة الأمن والأمان والاستقرار.',
+  'اللهم اجزِ أبطالنا عنّا خير الجزاء، واجعل ما يقدّمونه في ميزان حسناتهم.'
+];
+$('duas').innerHTML = DUAS.map((d, i) => `<div class="dcard"><p>${d}</p><div class="amen"><button class="btn" type="button" data-amen="${i}">آمين</button><span id="amenMine${i}"></span></div></div>`).join('');
+
+const ICON = {
+  heart: '<path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/>',
+  hand: '<path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3 14a2 2 0 0 1 3.4-2L7 13"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'
+};
+const DUTY = [
+  ['hand', 'الدعاء لهم', 'في صلاتنا وسجودنا، للمرابطين والمصابين والشهداء وأسرهم.'],
+  ['pen', 'الشكر والتقدير', 'كلمة صادقة أو رسمة أو رسالة تصل إليهم فتصنع أثرًا لا يُنسى.'],
+  ['home', 'رعاية أبنائهم', 'نكون سندًا لزملائنا من أبناء العسكريين ونقدّر غياب آبائهم.'],
+  ['shield', 'الحفاظ على الأمن', 'نلتزم بالأنظمة، ولا نتداول الشائعات أو ننشر ما يضر الوطن.'],
+  ['heart', 'احترام الزي العسكري', 'نقدّر من يرتديه، ونعرف قيمة ما يقدّمه من تضحية.'],
+  ['book', 'الجد في الدراسة', 'نبني وطننا بالعلم كما يحميه أبطالنا في الميدان.']
+];
+$('duties').innerHTML = DUTY.map(([ic, t, d]) => `<div class="dt"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document, { childList: true, subtree: true });
+for (const c of document.querySelectorAll('.stack td')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+
+/* ---------- letter preview ---------- */
+const f = { name: $('fName'), grade: $('fGrade'), to: $('fTo'), msg: $('fMsg') };
+function sig() { return `ابنك: ${f.name.value.trim() || '.....'} · ${f.grade.value} · الأحساء`; }
+function preview() {
+  $('pTo').textContent = f.to.value;
+  $('pMsg').textContent = f.msg.value.trim() || 'شكرًا لأنك تسهر لننام بأمان..';
+  $('pSig').textContent = sig();
+  $('fLeft').textContent = 280 - f.msg.value.length;
+}
+for (const el of Object.values(f)) el.addEventListener('input', preview);
+$('chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const s = SUG[+b.dataset.i];
+  f.msg.value = (f.msg.value.trim() ? f.msg.value.trim() + ' ' : '') + s + '..';
+  f.msg.value = f.msg.value.slice(0, 280);
+  preview(); f.msg.focus();
+});
+try { const d = JSON.parse(sessionStorage.getItem('yamal-draft') || 'null'); if (d) { f.name.value = d.name || ''; f.grade.value = d.grade || f.grade.value; f.to.value = d.to || f.to.value; f.msg.value = d.msg || ''; } } catch (e) {}
+preview();
+
+/* ---------- amen (this device) ---------- */
+const status = (t) => { $('status').textContent = t; };
+let amen = 0;
+try { amen = Number(localStorage.getItem('yamal-amen')) || 0; } catch (e) {}
+const mine = [0, 0, 0, 0];
+function renderAmen() { $('amenTotal').textContent = amen; $('statAmen').textContent = amen; }
+renderAmen();
+$('duas').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-amen]'); if (!b) return;
+  const i = +b.dataset.amen; mine[i]++; amen++;
+  $('amenMine' + i).textContent = `أمّنت ${mine[i]} ${mine[i] === 1 ? 'مرة' : 'مرات'}`;
+  try { localStorage.setItem('yamal-amen', amen); } catch (x) {}
+  renderAmen();
+});
+
+/* ---------- card as image ---------- */
+const imgs = {};
+for (const [k, src] of [['wm', 'img/wordmark-white.png'], ['logo', 'img/logo-white.png']]) { const im = new Image(); im.src = src; imgs[k] = im; }
+function wrapLines(ctx, text, maxW) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const w of para.split(/\s+/)) {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function drawCard() {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#15463F'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#1C5A50'; x.beginPath(); x.moveTo(250, 0); x.lineTo(430, 0); x.lineTo(130, 330); x.lineTo(430, 660); x.lineTo(250, 660); x.lineTo(-50, 330); x.closePath(); x.fill();
+  x.fillStyle = '#1FA351'; x.fillRect(0, H - 18, W, 18);
+  if (imgs.logo.complete && imgs.logo.naturalWidth) x.drawImage(imgs.logo, W - 80 - 200, 70, 200, 62);
+  if (imgs.wm.complete && imgs.wm.naturalWidth) x.drawImage(imgs.wm, W - 80 - 520, 190, 520, 130);
+  x.direction = 'rtl'; x.textAlign = 'right';
+  const R = W - 80;
+  x.fillStyle = '#6BE095'; x.font = '700 44px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText('رسالة إلى بطل', R, 400);
+  x.fillStyle = '#FBFBF8'; x.beginPath(); x.roundRect(60, 450, W - 120, 700, 28); x.fill();
+  x.fillStyle = '#15463F'; x.font = '700 40px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText(f.to.value, W - 110, 530);
+  x.font = '400 40px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillStyle = '#12302B';
+  const lines = wrapLines(x, f.msg.value.trim() || 'شكرًا لأنك تسهر لننام بأمان..', W - 220).slice(0, 9);
+  lines.forEach((l, i) => { x.fillText(l, W - 110, 610 + i * 62); x.fillStyle = '#C9D8D2'; x.fillRect(110, 624 + i * 62, W - 220, 2); x.fillStyle = '#12302B'; });
+  x.fillStyle = '#4F625D'; x.font = '400 30px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText(sig(), W - 110, 1110);
+  x.fillStyle = '#CFE3DB'; x.font = '700 34px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText('#يامال_العز', R, 1240);
+  x.textAlign = 'left'; x.direction = 'ltr'; x.fillText('@EatizazSA', 80, 1240);
+  return c;
+}
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!f.name.value.trim() || f.msg.value.trim().length < 8) { status('اكتب اسمك الأول ورسالة من كلمتين على الأقل.'); return; }
+  try { await document.fonts.ready; } catch (x) {}
+  const c = drawCard();
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  if (!blob) { status('تعذّر تجهيز الصورة.'); return; }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'رسالة إلى بطل.png';
+  document.body.append(a); a.click(); a.remove();
+  const im = $('previewImg'); im.src = url; im.style.display = 'block';
+  status('حُفظت بطاقتك. إن لم تُحفظ تلقائيًا فاضغط على الصورة مطولًا لحفظها.');
+});
+}
+</script>
+</body>
+</html>
